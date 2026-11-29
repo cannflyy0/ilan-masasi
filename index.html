@@ -7,13 +7,13 @@
 <style>
 :root{--g:#123b35;--g2:#20594d;--bg:#f5f4ee;--ink:#202925;--muted:#68736e;--line:#e5e8e2;--orange:#edaa65}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
-header{background:var(--g);color:white}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:23px;font-weight:850}.brand span{color:var(--orange)}nav{display:flex;align-items:center;gap:22px;font-size:14px}.post{background:var(--orange);color:#24342e;padding:11px 15px;border-radius:9px;font-weight:800}
+header{background:var(--g);color:white}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:23px;font-weight:850}.brand span{color:var(--orange)}nav{display:flex;align-items:center;gap:22px;font-size:14px}.login{background:transparent;color:white;border:1px solid #8ba99d;padding:10px 14px;border-radius:9px;font-weight:750;cursor:pointer}.post{background:var(--orange);color:#24342e;padding:11px 15px;border-radius:9px;font-weight:800}
 .hero{background:linear-gradient(120deg,var(--g),var(--g2));color:white;padding:65px 0 72px}.hero h1{font-size:clamp(36px,5vw,55px);line-height:1.08;letter-spacing:-1.7px;max-width:690px;margin:0 0 15px}.hero p{color:#d5e3dc;font-size:17px;margin:0 0 27px}.search{background:white;border-radius:13px;padding:8px;display:flex;gap:8px;max-width:780px}.search input,.search select{min-width:0;border:0;padding:13px;font:inherit;outline:0;background:white;color:#26352f}.search input{flex:1}.search select{width:170px;border-left:1px solid var(--line)}.search button{border:0;border-radius:9px;background:var(--orange);font-weight:800;padding:0 23px;cursor:pointer}
 main{padding:42px 0 65px}.head{margin-bottom:19px}.head h2{font-size:25px;margin:0 0 6px}.head p{font-size:14px;color:var(--muted);margin:0}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:42px}.cat,.job,.callout{background:white;border:1px solid var(--line);border-radius:14px;padding:19px}.emoji{font-size:26px}.cat h3{font-size:15px;margin:11px 0 4px}.cat p,.job p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:42px}.callout{padding:23px}.callout.dark{background:#e7eee8}.callout h3{font-size:19px;margin:0 0 7px}.callout p{font-size:13px;color:var(--muted);margin:0 0 15px}.outline{display:inline-block;border:1px solid #b7c9c0;padding:9px 13px;border-radius:8px;font-size:13px;font-weight:750}.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tag{font-size:11px;font-weight:800;color:#35604f;background:#edf3ee;border-radius:20px;padding:5px 9px}.job h3{font-size:16px;margin:13px 0 7px}.meta{font-size:12px;color:var(--muted);margin-top:12px}.sample{font-size:11px;color:#8a938d;margin-top:15px}footer{background:#102f2a;color:#d8e2dc;padding:25px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:700px){nav a:not(.post){display:none}.hero{padding:46px 0 52px}.search{display:grid;grid-template-columns:1fr 1fr}.search input{grid-column:1/-1}.search select{width:100%;border-left:0;border-top:1px solid var(--line)}.search button{min-height:45px}.categories{grid-template-columns:repeat(2,1fr);gap:10px}.cat{padding:15px}.split,.jobs{grid-template-columns:1fr}.head h2{font-size:22px}}
+@media(max-width:700px){nav a:not(.post){display:none}nav .login{display:inline-block}.hero{padding:46px 0 52px}.search{display:grid;grid-template-columns:1fr 1fr}.search input{grid-column:1/-1}.search select{width:100%;border-left:0;border-top:1px solid var(--line)}.search button{min-height:45px}.categories{grid-template-columns:repeat(2,1fr);gap:10px}.cat{padding:15px}.split,.jobs{grid-template-columns:1fr}.head h2{font-size:22px}}
 </style></head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#">İlan <span>Masası</span></a><nav><a href="#kategoriler">Kategoriler</a><a href="#ilanlar">İlanları keşfet</a><a class="post" href="#ilanver">+ Ücretsiz İlan Ver</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#">İlan <span>Masası</span></a><nav><a href="#kategoriler">Kategoriler</a><a href="#ilanlar">İlanları keşfet</a><button class="login" id="authButton" type="button">Giriş yap</button><a class="post" href="#ilanver">+ Ücretsiz İlan Ver</a></nav></div></header>
 <section class="hero"><div class="wrap"><h1>Aradığın iş, aradığın insan burada.</h1><p>İş ve hizmet fırsatlarını tek masada buluşturuyoruz.</p><form class="search" onsubmit="event.preventDefault();document.getElementById('ilanlar').scrollIntoView({behavior:'smooth'})"><input placeholder="Ne arıyorsun? Örn. garson, günlük iş, tesisatçı" aria-label="İlan ara"><select aria-label="Şehir"><option>Türkiye geneli</option><option>Balıkesir</option><option>İstanbul</option><option>İzmir</option><option>Ankara</option></select><button>İlan Ara</button></form></div></section>
 <main class="wrap">
 <section id="kategoriler"><div class="head"><h2>Ne arıyorsun?</h2><p>Sana uygun ilan türünü seç.</p></div><div class="categories">
@@ -28,6 +28,73 @@ main{padding:42px 0 65px}.head{margin-bottom:19px}.head h2{font-size:25px;margin
 <article class="job"><span class="tag">GÜNLÜK İŞ</span><h3>Hafta sonu destek personeli</h3><p>Hafta sonu için kısa süreli destek personeli ihtiyacı.</p><div class="meta">📍 Karesi · Günlük</div><div class="sample">Örnek ilan</div></article>
 <article class="job"><span class="tag">USTA & HİZMET</span><h3>Boyacı ve tadilat ustası</h3><p>Ev ve iş yeri boya-badana işleri için hizmet ilanı.</p><div class="meta">📍 Altıeylül · Hizmet</div><div class="sample">Örnek ilan</div></article>
 </div></section>
-<section id="ilanver" style="margin-top:38px"><div class="callout dark"><h3>İlan Masası büyümeye hazırlanıyor.</h3><p>İlan verme, üyelik ve gerçek ilanları yayınlama özellikleri sonraki aşamada eklenecek.</p></div></section>
+<section id="hesap" style="margin-top:38px"><div class="callout"><h3>İlan Masası hesabın</h3><p id="authStatus">İlan vermek ve hesabını yönetmek için Google hesabınla giriş yap.</p><div id="accountInfo" style="display:none;margin:12px 0;font-size:14px"></div><button class="post" id="googleLogin" type="button" style="border:0;cursor:pointer">Google ile giriş yap</button><button class="outline" id="logoutButton" type="button" style="display:none;cursor:pointer;background:white">Çıkış yap</button><p id="authError" style="color:#a33;margin-top:10px"></p></div></section>\n<section id="ilanver" style="margin-top:38px"><div class="callout dark"><h3>İlan Masası büyümeye hazırlanıyor.</h3><p>İlan verme, üyelik ve gerçek ilanları yayınlama özellikleri sonraki aşamada eklenecek.</p></div></section>
 </main><footer><div class="wrap foot"><strong>İlan Masası</strong><span>Türkiye geneli iş ve ilan topluluğu</span><span>© 2026 İlan Masası</span></div></footer>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+// Supabase Dashboard > Project Settings > API bölümündeki Project URL
+// ve Publishable key (veya eski anon public key) buraya eklenecek.
+const SUPABASE_URL = 'SUPABASE_URL_BURAYA';
+const SUPABASE_ANON_KEY = 'SUPABASE_PUBLISHABLE_KEY_BURAYA';
+
+const authButton = document.getElementById('authButton');
+const googleLogin = document.getElementById('googleLogin');
+const logoutButton = document.getElementById('logoutButton');
+const authStatus = document.getElementById('authStatus');
+const accountInfo = document.getElementById('accountInfo');
+const authError = document.getElementById('authError');
+
+let supabase = null;
+const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('_BURAYA') && !SUPABASE_ANON_KEY.includes('_BURAYA');
+
+function showUser(user) {
+  if (user) {
+    authStatus.textContent = 'Google hesabınla giriş yaptın.';
+    accountInfo.style.display = 'block';
+    accountInfo.textContent = user.email || 'Hesabın aktif';
+    googleLogin.style.display = 'none';
+    logoutButton.style.display = 'inline-block';
+    authButton.textContent = 'Hesabım';
+  } else {
+    authStatus.textContent = 'İlan vermek ve hesabını yönetmek için Google hesabınla giriş yap.';
+    accountInfo.style.display = 'none';
+    googleLogin.style.display = 'inline-block';
+    logoutButton.style.display = 'none';
+    authButton.textContent = 'Giriş yap';
+  }
+}
+
+if (configured) {
+  supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const { data: { session } } = await supabase.auth.getSession();
+  showUser(session?.user || null);
+  supabase.auth.onAuthStateChange((_event, session) => showUser(session?.user || null));
+} else {
+  authError.textContent = 'Google girişi henüz bağlanmadı. Supabase proje URL ve Publishable key ayarı gerekiyor.';
+}
+
+async function signIn() {
+  if (!supabase) {
+    authError.textContent = 'Önce Supabase bağlantı bilgilerini eklememiz gerekiyor.';
+    return;
+  }
+  authError.textContent = '';
+  const redirectTo = window.location.origin + '/ilan-masasi/';
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo }
+  });
+  if (error) authError.textContent = error.message;
+}
+googleLogin.addEventListener('click', signIn);
+authButton.addEventListener('click', () => {
+  document.getElementById('hesap').scrollIntoView({ behavior: 'smooth' });
+});
+logoutButton.addEventListener('click', async () => {
+  if (!supabase) return;
+  const { error } = await supabase.auth.signOut();
+  if (error) authError.textContent = error.message;
+});
+</script>
 </body></html>
