@@ -130,6 +130,21 @@ function renderListings(rows) {
       contact.textContent = 'İletişim: ' + item.contact;
       card.append(contact);
     }
+    if (currentUserId && item.user_id === currentUserId) {
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
+      const editButton = document.createElement('button');
+      editButton.type = 'button';
+      editButton.textContent = 'Düzenle';
+      editButton.addEventListener('click', () => startEdit(item));
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.className = 'delete';
+      deleteButton.textContent = 'Sil';
+      deleteButton.addEventListener('click', () => deleteListing(item.id));
+      actions.append(editButton, deleteButton);
+      card.append(actions);
+    }
     listingContainer.append(card);
   });
 }
