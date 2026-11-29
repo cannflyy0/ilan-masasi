@@ -229,10 +229,24 @@ function renderListings(rows) {
     meta.textContent = '📍 ' + item.city + (item.district ? ' · ' + item.district : '');
     card.append(tag, title, description, meta);
     if (item.contact) {
-      const contact = document.createElement('div');
-      contact.className = 'meta';
-      contact.textContent = 'İletişim: ' + item.contact;
-      card.append(contact);
+      const digits = item.contact.replace(/[^0-9]/g, '');
+      const isPhone = digits.length >= 10 && digits.length <= 15;
+      if (isPhone) {
+        const contact = document.createElement('a');
+        contact.className = 'meta';
+        contact.href = 'tel:+' + digits;
+        contact.textContent = '📞 Ara: ' + item.contact;
+        contact.style.display = 'inline-block';
+        contact.style.marginTop = '12px';
+        contact.style.color = 'var(--g2)';
+        contact.style.fontWeight = '800';
+        card.append(contact);
+      } else {
+        const contact = document.createElement('div');
+        contact.className = 'meta';
+        contact.textContent = 'İletişim: ' + item.contact;
+        card.append(contact);
+      }
     }
     if (currentUserId && item.user_id === currentUserId) {
       const actions = document.createElement('div');
