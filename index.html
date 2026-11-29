@@ -69,6 +69,57 @@ main{padding:42px 0 65px}.head{margin-bottom:19px}.head h2{font-size:25px;margin
  .messages-panel .conversation-item button{width:100%}
 }
 
+
+/* Mesaj kutusu: sade ve sağlam sohbet düzeni */
+.messages-panel{padding:0!important;background:#fff;border:1px solid #d9e5dc!important;overflow:hidden}
+.messages-panel .messages-hero{margin:0 0 0!important;padding:22px 24px}
+.messages-panel #conversationList{margin:0!important;padding:16px 20px 10px;display:grid;gap:10px}
+.messages-panel #conversationList .empty{margin:0;text-align:center;padding:22px 16px;background:#f7faf8;border:1px dashed #cbdacf;border-radius:12px}
+.messages-panel .conversation-item{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0!important;padding:14px 15px!important;background:#fbfdfb!important;border:1px solid #dce8df!important;border-radius:13px!important;min-width:0}
+.messages-panel .conversation-item strong{display:block;min-width:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.messages-panel .conversation-item button{flex:0 0 auto;width:auto!important;margin:0!important;padding:10px 13px!important;background:#e58b36!important;color:#2e1c0a!important;border:0!important;border-radius:9px!important;font-weight:850}
+.messages-panel #chatPanel{display:none;margin:8px 20px 20px!important;padding:0!important;background:#f7faf8!important;border:1px solid #dce7df!important;border-radius:15px!important;overflow:hidden}
+.messages-panel #chatTitle{margin:0!important;padding:15px 17px!important;background:#edf4ef;border-bottom:1px solid #dce7df;font-size:16px!important;overflow-wrap:anywhere}
+.messages-panel #messageList{display:flex!important;flex-direction:column;gap:10px!important;max-height:340px!important;min-height:110px;margin:0!important;padding:16px!important;overflow-y:auto!important}
+.messages-panel #messageList .empty{margin:0;background:#fff;text-align:center}
+.messages-panel .message-bubble{width:fit-content;max-width:min(82%,520px);padding:10px 13px!important;border-radius:14px 14px 14px 4px!important;background:#fff!important;border:1px solid #dce7df!important;box-shadow:0 2px 7px #173b2d08;font-size:13px;line-height:1.5;justify-self:start}
+.messages-panel .message-bubble.mine{align-self:flex-end;justify-self:end;background:#e2f0e6!important;border-color:#cfe2d5!important;border-radius:14px 14px 4px 14px!important}
+.messages-panel .message-time{margin-top:5px;text-align:right;font-size:10px;color:#77847b}
+.messages-panel #messageForm{display:flex;gap:9px!important;padding:12px!important;background:#fff;border-top:1px solid #e1eae3}
+.messages-panel #messageForm input{min-width:0;flex:1;padding:12px 13px!important;border:1px solid #d6e2d9!important;border-radius:11px!important;background:#fbfdfb!important;font:inherit}
+.messages-panel #messageForm button{flex:0 0 auto;padding:11px 17px!important;border:0!important;border-radius:10px!important;background:#e58b36!important;color:#2e1c0a!important;font-weight:900}
+.messages-panel #messageStatus{padding:0 14px 10px;margin:0;color:#65756b;font-size:11px}
+#listingContainer{align-items:stretch;gap:16px}
+#listingContainer .job{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:21px 20px 17px 23px!important;border:1px solid #dce7df!important;border-radius:16px!important;background:linear-gradient(150deg,#fff 0%,#f8fbf8 100%)!important;box-shadow:0 7px 20px #173b2d0b!important}
+#listingContainer .job:before{width:5px!important}
+#listingContainer .job .tag{font-size:10px;letter-spacing:.45px;padding:7px 11px;border-radius:7px;background:#eaf3ed;color:#28604a}
+#listingContainer .job h3{margin:14px 0 8px!important;font-size:18px!important;line-height:1.35;color:#173f34;overflow-wrap:anywhere}
+#listingContainer .job>p{font-size:13px;line-height:1.65;color:#5d6b63;overflow-wrap:anywhere}
+#listingContainer .job .meta{font-size:12px;line-height:1.55}
+#listingContainer .job>a.meta{display:inline-flex!important;align-items:center;gap:5px;margin-top:12px!important;padding:9px 11px;background:#edf5ef;border:1px solid #dce9df;border-radius:9px;color:#205b43!important}
+#listingContainer .job>button{margin-top:14px!important;padding:10px 16px!important;border-radius:9px!important;background:#123b35!important;box-shadow:0 4px 10px #123b3520;font-weight:850}
+#listingContainer .job .card-actions{width:100%;margin-top:auto;padding-top:14px!important}
+#listingContainer .job .card-actions button{font-size:12px}
+#listingContainer .job .card-actions button:first-child{background:#eaf3ed!important}
+#listingContainer .job .card-actions .delete{background:#fff7f5!important}
+#listingFilters{padding:11px!important;background:#edf3ef;border-radius:12px}
+#listingFilters button{padding:10px 15px;border-radius:9px;font-weight:800}
+@media(max-width:700px){
+ .messages-panel .messages-hero{padding:18px 16px}
+ .messages-panel #conversationList{padding:12px}
+ .messages-panel .conversation-item{flex-direction:column!important;align-items:stretch!important}
+ .messages-panel .conversation-item button{width:100%!important}
+ .messages-panel #chatPanel{margin:6px 12px 14px!important}
+ .messages-panel #messageList{max-height:300px!important;padding:12px!important}
+ .messages-panel .message-bubble{max-width:90%}
+ .messages-panel #messageForm{gap:7px!important;padding:9px!important}
+ .messages-panel #messageForm input{width:0}
+ .messages-panel #messageForm button{padding:10px 12px!important}
+ #listingContainer{grid-template-columns:1fr!important;gap:12px}
+ #listingContainer .job{padding:18px 16px 15px 20px!important}
+ #listingFilters button{flex:1}
+}
+
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#">İlan <span>Masası</span></a><nav><a href="#kategoriler">Kategoriler</a><a href="#ilanlar">İlanları keşfet</a><button class="login" id="authButton" type="button">Giriş yap</button><a class="post" href="#ilanver">+ Ücretsiz İlan Ver</a></nav></div></header>
