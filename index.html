@@ -87,7 +87,7 @@ async function signIn() {
     return;
   }
   authError.textContent = '';
-  const redirectTo = window.location.origin + '/ilan-masasi/';
+  const redirectTo = 'https://cannflyy0.github.io/ilan-masasi/';
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: { redirectTo }
@@ -198,7 +198,9 @@ async function loadListings() {
 
 loadListings();
 
-cancelEdit.addEventListener('click', resetListingForm);\n\nlistingForm.addEventListener('submit', async (event) => {
+cancelEdit.addEventListener('click', resetListingForm);
+
+listingForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!supabase) {
     listingMessage.textContent = 'Veritabanı bağlantısı kurulamadı.';
@@ -259,7 +261,7 @@ logoutButton.addEventListener('click', async () => {
 <script>
 (function () {
   const startGoogleLogin = function () {
-    const redirectTo = window.location.origin + '/ilan-masasi/';
+    const redirectTo = 'https://cannflyy0.github.io/ilan-masasi/';
     const url = 'https://btdcllodqzotgwcgbhdb.supabase.co/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirectTo);
     window.location.assign(url);
   };
