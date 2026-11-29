@@ -364,13 +364,14 @@ listingForm.addEventListener('submit', async (event) => {
     error = result.error;
   }
   submitListing.disabled = false;
-  submitListing.textContent = 'İlanı yayınla';
   if (error) {
-    listingMessage.textContent = 'İlan yayınlanamadı: ' + error.message;
+    submitListing.textContent = editingListingId ? 'Değişiklikleri kaydet' : 'İlanı yayınla';
+    listingMessage.textContent = (editingListingId ? 'İlan güncellenemedi: ' : 'İlan yayınlanamadı: ') + error.message;
     return;
   }
-  listingMessage.textContent = 'İlanın yayınlandı!';
-  listingForm.reset();
+  const wasEditing = editingListingId !== null;
+  resetListingForm();
+  listingMessage.textContent = wasEditing ? 'İlanın başarıyla güncellendi!' : 'İlanın yayınlandı!';
   await loadListings();
   document.getElementById('ilanlar').scrollIntoView({ behavior: 'smooth' });
 });
