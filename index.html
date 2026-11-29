@@ -23,12 +23,7 @@ main{padding:42px 0 65px}.head{margin-bottom:19px}.head h2{font-size:25px;margin
 <a class="cat" href="#ilanlar"><div class="emoji">🔧</div><h3>Usta ve Hizmet</h3><p>Usta ve hizmet sağlayıcıları bul</p></a>
 </div></section>
 <section class="split"><div class="callout"><h3>Çalışan mı arıyorsun?</h3><p>İhtiyacını anlat, aradığın kişiye ulaş.</p><a class="outline" href="#ilanver">Çalışan arıyorum →</a></div><div class="callout dark"><h3>İş mi arıyorsun?</h3><p>Yeteneklerine uygun fırsatları takip et.</p><a class="outline" href="#ilanlar">İş ilanlarına bak →</a></div></section>
-<section id="ilanlar"><div class="head"><h2>Yayınlanan ilanlar</h2><p>Üyelerin paylaştığı güncel iş ve hizmet ilanları.</p></div><div class="jobs" id="listingContainer"><div class="empty">İlanlar yükleniyor...</div></div></section><div style="display:none">
-<article class="job"><span class="tag">İŞ İLANI</span><h3>Satış danışmanı aranıyor</h3><p>Müşteri iletişimi güçlü, ekip çalışmasına yatkın çalışma arkadaşı aranıyor.</p><div class="meta">📍 Balıkesir Merkez · Tam zamanlı</div><div class="sample">Örnek ilan</div></article>
-<article class="job"><span class="tag">GÜNLÜK İŞ</span><h3>Hafta sonu destek personeli</h3><p>Hafta sonu için kısa süreli destek personeli ihtiyacı.</p><div class="meta">📍 Karesi · Günlük</div><div class="sample">Örnek ilan</div></article>
-<article class="job"><span class="tag">USTA & HİZMET</span><h3>Boyacı ve tadilat ustası</h3><p>Ev ve iş yeri boya-badana işleri için hizmet ilanı.</p><div class="meta">📍 Altıeylül · Hizmet</div><div class="sample">Örnek ilan</div></article>
-</div>
-<section id="hesap" style="margin-top:38px"><div class="callout"><h3>İlan Masası hesabın</h3><p id="authStatus">İlan vermek ve hesabını yönetmek için Google hesabınla giriş yap.</p><div id="accountInfo" style="display:none;margin:12px 0;font-size:14px"></div><button class="post" id="googleLogin" type="button" style="border:0;cursor:pointer">Google ile giriş yap</button><button class="outline" id="logoutButton" type="button" style="display:none;cursor:pointer;background:white">Çıkış yap</button><p id="authError" style="color:#a33;margin-top:10px"></p></div></section>\n<section id="ilanver" style="margin-top:38px"><div class="callout"><h3>Ücretsiz ilan ver</h3><p>İlan yayınlamak için önce Google hesabınla giriş yap.</p><form class="listing-form" id="listingForm">
+<section id="ilanlar"><div class="head"><h2>Yayınlanan ilanlar</h2><p>Üyelerin paylaştığı güncel iş ve hizmet ilanları.</p></div><div class="jobs" id="listingContainer"><div class="empty">İlanlar yükleniyor...</div></div></section><section id="hesap" style="margin-top:38px"><div class="callout"><h3>İlan Masası hesabın</h3><p id="authStatus">İlan vermek ve hesabını yönetmek için Google hesabınla giriş yap.</p><div id="accountInfo" style="display:none;margin:12px 0;font-size:14px"></div><button class="post" id="googleLogin" type="button" style="border:0;cursor:pointer">Google ile giriş yap</button><button class="outline" id="logoutButton" type="button" style="display:none;cursor:pointer;background:white">Çıkış yap</button><p id="authError" style="color:#a33;margin-top:10px"></p></div></section>\n<section id="ilanver" style="margin-top:38px"><div class="callout"><h3>Ücretsiz ilan ver</h3><p>İlan yayınlamak için önce Google hesabınla giriş yap.</p><form class="listing-form" id="listingForm">
 <label>Kategori<select id="listingCategory" required><option value="">Kategori seç</option><option>İş İlanı</option><option>İş Arıyorum</option><option>Günlük İş</option><option>Usta ve Hizmet</option></select></label>
 <label>Şehir<input id="listingCity" placeholder="Örn. Balıkesir" required maxlength="60"></label>
 <label class="wide">İlan başlığı<input id="listingTitle" placeholder="Örn. Deneyimli garson aranıyor" required maxlength="100"></label>
@@ -78,7 +73,6 @@ if (configured) {
   const { data: { session } } = await supabase.auth.getSession();
   showUser(session?.user || null);
   supabase.auth.onAuthStateChange((_event, session) => { showUser(session?.user || null); });
-  await loadListings();
 } else {
   listingContainer.textContent = 'Supabase bağlantısı bekleniyor.';
   authError.textContent = 'Google girişi henüz bağlanmadı. Supabase proje URL ve Publishable key ayarı gerekiyor.';
@@ -148,6 +142,8 @@ async function loadListings() {
   }
   renderListings(data);
 }
+
+loadListings();
 
 listingForm.addEventListener('submit', async (event) => {
   event.preventDefault();
