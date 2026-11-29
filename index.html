@@ -71,7 +71,6 @@ function showUser(user) {
     profilePanel.style.display = 'block';
     document.getElementById('profileEmail').textContent = user.email || '';
     loadProfile();
-    accountInfo.style.display = 'block';
     accountInfo.textContent = user.email || 'Hesabın aktif';
     googleLogin.style.display = 'none';
     logoutButton.style.display = 'inline-block';
@@ -82,7 +81,6 @@ function showUser(user) {
     loginPanel.style.display = 'block';
     profilePanel.style.display = 'none';
     currentProfile = null;
-    accountInfo.style.display = 'none';
     googleLogin.style.display = 'inline-block';
     logoutButton.style.display = 'none';
     authButton.textContent = 'Giriş yap';
@@ -137,7 +135,7 @@ function showAvatar(url, name) {
     avatarPreview.removeAttribute('src');
     avatarPreview.style.display = 'none';
     avatarFallback.style.display = 'flex';
-    avatarFallback.textContent = (name || 'İM').trim().split(/\\s+/).slice(0,2).map(x => x[0]).join('').toLocaleUpperCase('tr-TR');
+    avatarFallback.textContent = (name || 'İM').trim().split(/\s+/).slice(0,2).map(x => x[0]).join('').toLocaleUpperCase('tr-TR');
   }
   document.getElementById('profileNamePreview').textContent = name || 'Yeni üye';
 }
