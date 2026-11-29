@@ -45,7 +45,6 @@ const authButton = document.getElementById('authButton');
 const googleLogin = document.getElementById('googleLogin');
 const logoutButton = document.getElementById('logoutButton');
 const authStatus = document.getElementById('authStatus');
-const accountInfo = document.getElementById('accountInfo');
 const authError = document.getElementById('authError');
 const myListingsButton = document.getElementById('myListingsButton');
 const loginPanel = document.getElementById('loginPanel');
@@ -71,7 +70,6 @@ function showUser(user) {
     profilePanel.style.display = 'block';
     document.getElementById('profileEmail').textContent = user.email || '';
     loadProfile();
-    accountInfo.textContent = user.email || 'Hesabın aktif';
     googleLogin.style.display = 'none';
     logoutButton.style.display = 'inline-block';
     authButton.textContent = 'Hesabım';
