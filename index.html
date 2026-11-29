@@ -23,7 +23,7 @@ main{padding:42px 0 65px}.head{margin-bottom:19px}.head h2{font-size:25px;margin
 <a class="cat" href="#ilanlar"><div class="emoji">🔧</div><h3>Usta ve Hizmet</h3><p>Usta ve hizmet sağlayıcıları bul</p></a>
 </div></section>
 <section class="split"><div class="callout"><h3>Çalışan mı arıyorsun?</h3><p>İhtiyacını anlat, aradığın kişiye ulaş.</p><a class="outline" href="#ilanver">Çalışan arıyorum →</a></div><div class="callout dark"><h3>İş mi arıyorsun?</h3><p>Yeteneklerine uygun fırsatları takip et.</p><a class="outline" href="#ilanlar">İş ilanlarına bak →</a></div></section>
-<section id="ilanlar"><div class="head"><h2>Yayınlanan ilanlar</h2><p>Üyelerin paylaştığı güncel iş ve hizmet ilanları.</p></div><div class="jobs" id="listingContainer"><div class="empty">İlanlar yükleniyor...</div></div></section><section id="hesap" style="margin-top:38px"><div class="callout"><h3>İlan Masası hesabın</h3><p id="authStatus">İlan vermek ve hesabını yönetmek için Google hesabınla giriş yap.</p><div id="accountInfo" style="display:none;margin:12px 0;font-size:14px"></div><button class="post" id="googleLogin" type="button" style="border:0;cursor:pointer">Google ile giriş yap</button><button class="outline" id="logoutButton" type="button" style="display:none;cursor:pointer;background:white">Çıkış yap</button><p id="authError" style="color:#a33;margin-top:10px"></p></div></section>\n<section id="ilanver" style="margin-top:38px"><div class="callout"><h3>Ücretsiz ilan ver</h3><p>İlan yayınlamak için önce Google hesabınla giriş yap.</p><form class="listing-form" id="listingForm">
+<section id="ilanlar"><div class="head"><h2 id="listingHeading">Yayınlanan ilanlar</h2><p id="listingSubheading">Üyelerin paylaştığı güncel iş ve hizmet ilanları.</p></div><div id="listingFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px"><button class="outline" id="allListingsButton" type="button">Tüm ilanlar</button><button class="outline" id="myListingsButton" type="button" style="display:none">İlanlarım</button></div><div class="jobs" id="listingContainer"><div class="empty">İlanlar yükleniyor...</div></div></section><section id="hesap" style="margin-top:38px"><div class="callout"><h3>İlan Masası hesabın</h3><p id="authStatus">İlan vermek ve hesabını yönetmek için Google hesabınla giriş yap.</p><div id="accountInfo" style="display:none;margin:12px 0;font-size:14px"></div><button class="post" id="googleLogin" type="button" style="border:0;cursor:pointer">Google ile giriş yap</button><button class="outline" id="logoutButton" type="button" style="display:none;cursor:pointer;background:white">Çıkış yap</button><p id="authError" style="color:#a33;margin-top:10px"></p></div></section>\n<section id="ilanver" style="margin-top:38px"><div class="callout"><h3>Ücretsiz ilan ver</h3><p>İlan yayınlamak için önce Google hesabınla giriş yap.</p><form class="listing-form" id="listingForm">
 <label>Kategori<select id="listingCategory" required><option value="">Kategori seç</option><option>İş İlanı</option><option>İş Arıyorum</option><option>Günlük İş</option><option>Usta ve Hizmet</option></select></label>
 <label>Şehir<input id="listingCity" placeholder="Örn. Balıkesir" required maxlength="60"></label>
 <label class="wide">İlan başlığı<input id="listingTitle" placeholder="Örn. Deneyimli garson aranıyor" required maxlength="100"></label>
@@ -51,6 +51,7 @@ const authError = document.getElementById('authError');
 let supabase = null;
 let currentUserId = null;
 let editingListingId = null;
+let listingView = 'all';
 const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('_BURAYA') && !SUPABASE_ANON_KEY.includes('_BURAYA');
 
 function showUser(user) {
@@ -62,12 +63,15 @@ function showUser(user) {
     googleLogin.style.display = 'none';
     logoutButton.style.display = 'inline-block';
     authButton.textContent = 'Hesabım';
+    myListingsButton.style.display = 'inline-block';
   } else {
     authStatus.textContent = 'İlan vermek ve hesabını yönetmek için Google hesabınla giriş yap.';
     accountInfo.style.display = 'none';
     googleLogin.style.display = 'inline-block';
     logoutButton.style.display = 'none';
     authButton.textContent = 'Giriş yap';
+    myListingsButton.style.display = 'none';
+    listingView = 'all';
   }
 }
 
@@ -104,13 +108,19 @@ const listingForm = document.getElementById('listingForm');
 const listingMessage = document.getElementById('listingMessage');
 const submitListing = document.getElementById('submitListing');
 const cancelEdit = document.getElementById('cancelEdit');
+const allListingsButton = document.getElementById('allListingsButton');
+const myListingsButton = document.getElementById('myListingsButton');
+const listingHeading = document.getElementById('listingHeading');
+const listingSubheading = document.getElementById('listingSubheading');
 
 function renderListings(rows) {
   listingContainer.replaceChildren();
+  listingHeading.textContent = listingView === 'mine' ? 'İlanlarım' : 'Yayınlanan ilanlar';
+  listingSubheading.textContent = listingView === 'mine' ? 'Yayınladığın ilanları buradan yönetebilirsin.' : 'Üyelerin paylaştığı güncel iş ve hizmet ilanları.';
   if (!rows || rows.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty';
-    empty.textContent = 'Henüz ilan yok. İlk ilanı sen yayınla!';
+    empty.textContent = listingView === 'mine' ? 'Henüz yayınladığın bir ilan yok.' : 'Henüz ilan yok. İlk ilanı sen yayınla!';
     listingContainer.append(empty);
     return;
   }
@@ -197,10 +207,24 @@ async function loadListings() {
     listingContainer.textContent = 'İlanlar yüklenemedi: ' + error.message;
     return;
   }
-  renderListings(data);
+  const visibleRows = listingView === 'mine' ? data.filter(item => item.user_id === currentUserId) : data;
+  renderListings(visibleRows);
 }
 
 loadListings();
+
+allListingsButton.addEventListener('click', () => {
+  listingView = 'all';
+  loadListings();
+});
+myListingsButton.addEventListener('click', () => {
+  if (!currentUserId) {
+    listingMessage.textContent = 'İlanlarını görmek için önce giriş yapmalısın.';
+    return;
+  }
+  listingView = 'mine';
+  loadListings();
+});
 
 cancelEdit.addEventListener('click', resetListingForm);
 
