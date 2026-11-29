@@ -75,7 +75,11 @@ if (configured) {
   supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const { data: { session } } = await supabase.auth.getSession();
   showUser(session?.user || null);
-  supabase.auth.onAuthStateChange((_event, session) => { showUser(session?.user || null); });
+  supabase.auth.onAuthStateChange((_event, session) => {
+    showUser(session?.user || null);
+    // Kullanıcı giriş/çıkış yaptığında ilan kartlarını sahiplik bilgisiyle yeniden çiz.
+    if (typeof loadListings === 'function') loadListings();
+  });
 } else {
   listingContainer.textContent = 'Supabase bağlantısı bekleniyor.';
   authError.textContent = 'Google girişi henüz bağlanmadı. Supabase proje URL ve Publishable key ayarı gerekiyor.';
