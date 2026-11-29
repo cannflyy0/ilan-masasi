@@ -231,10 +231,13 @@ function renderListings(rows) {
     if (item.contact) {
       const digits = item.contact.replace(/[^0-9]/g, '');
       const isPhone = digits.length >= 10 && digits.length <= 15;
+      let dialNumber = digits;
+      if (digits.startsWith('00')) dialNumber = digits.slice(2);
+      else if (digits.startsWith('0') && digits.length === 11) dialNumber = '90' + digits.slice(1);
       if (isPhone) {
         const contact = document.createElement('a');
         contact.className = 'meta';
-        contact.href = 'tel:+' + digits;
+        contact.href = 'tel:+' + dialNumber;
         contact.textContent = '📞 Ara: ' + item.contact;
         contact.style.display = 'inline-block';
         contact.style.marginTop = '12px';
