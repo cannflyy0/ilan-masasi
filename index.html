@@ -54,6 +54,7 @@ let editingListingId = null;
 const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('_BURAYA') && !SUPABASE_ANON_KEY.includes('_BURAYA');
 
 function showUser(user) {
+  currentUserId = user?.id || null;
   if (user) {
     authStatus.textContent = 'Google hesabınla giriş yaptın.';
     accountInfo.style.display = 'block';
