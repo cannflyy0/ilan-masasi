@@ -249,12 +249,22 @@ cancelEdit.addEventListener('click', resetListingForm);\n\nlistingForm.addEventL
   document.getElementById('ilanlar').scrollIntoView({ behavior: 'smooth' });
 });
 
-googleLogin.addEventListener('click', signIn);
-authButton.addEventListener('click', signIn);
+
 logoutButton.addEventListener('click', async () => {
   if (!supabase) return;
   const { error } = await supabase.auth.signOut();
   if (error) authError.textContent = error.message;
 });
+</script>
+<script>
+(function () {
+  const startGoogleLogin = function () {
+    const redirectTo = window.location.origin + '/ilan-masasi/';
+    const url = 'https://btdcllodqzotgwcgbhdb.supabase.co/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirectTo);
+    window.location.assign(url);
+  };
+  document.getElementById('authButton')?.addEventListener('click', startGoogleLogin);
+  document.getElementById('googleLogin')?.addEventListener('click', startGoogleLogin);
+})();
 </script>
 </body></html>
