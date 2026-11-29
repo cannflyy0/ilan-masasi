@@ -250,9 +250,7 @@ cancelEdit.addEventListener('click', resetListingForm);\n\nlistingForm.addEventL
 });
 
 googleLogin.addEventListener('click', signIn);
-authButton.addEventListener('click', () => {
-  document.getElementById('hesap').scrollIntoView({ behavior: 'smooth' });
-});
+authButton.addEventListener('click', signIn);
 logoutButton.addEventListener('click', async () => {
   if (!supabase) return;
   const { error } = await supabase.auth.signOut();
