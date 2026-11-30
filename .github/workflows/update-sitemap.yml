@@ -1,0 +1,75 @@
+name: Update dynamic listings sitemap
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate sitemap from public listings
+        env:
+          SUPABASE_URL: https://btdcllodqzotgwcgbhdb.supabase.co
+          SUPABASE_KEY: sb_publishable_FREePUlRTV-RSc4Nvppfig_1rqZkQ05
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const base = process.env.SUPABASE_URL.replace(/\/$/, '');
+          const headers = { apikey: process.env.SUPABASE_KEY, Authorization: 'Bearer ' + process.env.SUPABASE_KEY };
+          const rows = [];
+          let offset = 0;
+          const pageSize = 1000;
+
+          async function main() {
+            while (true) {
+              const url = new URL(base + '/rest/v1/listings');
+              url.searchParams.set('select', 'id,created_at');
+              url.searchParams.set('order', 'created_at.desc');
+              url.searchParams.set('limit', String(pageSize));
+              url.searchParams.set('offset', String(offset));
+              const response = await fetch(url, { headers });
+              if (!response.ok) throw new Error('Supabase API ' + response.status + ': ' + await response.text());
+              const page = await response.json();
+              rows.push(...page);
+              if (page.length < pageSize) break;
+              offset += pageSize;
+            }
+
+            const root = 'https://cannflyy0.github.io/ilan-masasi/';
+            const urls = [
+              '  <url><loc>' + root + '</loc></url>',
+              ...rows.map(row => {
+                const loc = root + '?ilan=' + encodeURIComponent(row.id);
+                const lastmod = row.created_at ? new Date(row.created_at).toISOString().slice(0, 10) : '';
+                return '  <url><loc>' + loc + '</loc>' + (lastmod ? '<lastmod>' + lastmod + '</lastmod>' : '') + '</url>';
+              })
+            ];
+            const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+              urls.join('\n') + '\n</urlset>\n';
+            fs.writeFileSync('sitemap.xml', xml);
+            console.log('Sitemap generated with ' + rows.length + ' listing URLs.');
+          }
+
+          main().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
+      - name: Commit sitemap when changed
+        run: |
+          if git diff --quiet -- sitemap.xml; then
+            echo "Sitemap is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git commit -m "Update listings sitemap"
+          git push
