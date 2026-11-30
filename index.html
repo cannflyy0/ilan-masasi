@@ -311,6 +311,17 @@ async function signIn() {
   if (error) authError.textContent = error.message;
 }
 
+// OAuth girişini mutlaka Supabase istemcisi başlatsın.
+// Böylece PKCE doğrulama anahtarı saklanır ve dönüşte oturum kurulabilir.
+authButton.addEventListener('click', () => {
+  if (authButton.textContent.trim() === 'Hesabım') {
+    document.getElementById('hesap').scrollIntoView({ behavior: 'smooth' });
+  } else {
+    signIn();
+  }
+});
+googleLogin.addEventListener('click', signIn);
+
 const listingContainer = document.getElementById('listingContainer');
 const listingForm = document.getElementById('listingForm');
 const listingMessage = document.getElementById('listingMessage');
@@ -778,21 +789,5 @@ logoutButton.addEventListener('click', async () => {
   if (error) authError.textContent = error.message;
 });
 </script>
-<script>
-(function () {
-  const startGoogleLogin = function () {
-    const redirectTo = 'https://cannflyy0.github.io/ilan-masasi/';
-    const url = 'https://btdcllodqzotgwcgbhdb.supabase.co/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirectTo);
-    window.location.assign(url);
-  };
-  document.getElementById('authButton')?.addEventListener('click', function () {
-    if (this.textContent.trim() === 'Hesabım') {
-      document.getElementById('hesap').scrollIntoView({ behavior: 'smooth' });
-    } else {
-      startGoogleLogin();
-    }
-  });
-  document.getElementById('googleLogin')?.addEventListener('click', startGoogleLogin);
-})();
-</script>
+
 </body></html>
