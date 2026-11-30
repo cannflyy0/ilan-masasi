@@ -312,6 +312,63 @@ const avatarPreview = document.getElementById('avatarPreview');
 const avatarFallback = document.getElementById('avatarFallback');
 let currentProfile = null;
 
+(function setupAccountHub(){
+  const panel=document.getElementById('profilePanel');
+  const layout=panel.querySelector('.profile-layout');
+  const side=layout.querySelector('.profile-side');
+  const form=document.getElementById('profileForm');
+  const applications=document.getElementById('applicationDashboard');
+  const features=document.getElementById('newFeaturesPanel');
+  const admin=document.getElementById('adminPanel');
+  const messages=panel.querySelector('.messages-panel');
+  const hub=document.createElement('div');
+  hub.id='accountHub';
+  hub.innerHTML=`
+    <nav class="account-tabs" aria-label="Hesap menüsü">
+      <button type="button" data-account-page="profile" class="active">👤 Profilim</button>
+      <button type="button" data-account-page="applications">📨 Başvurularım</button>
+      <button type="button" data-account-page="reports">🚩 Şikâyetlerim</button>
+      <button type="button" data-account-page="listings">📋 İlanlarım</button>
+      <button type="button" data-account-page="messages">✉️ Mesajlarım</button>
+      <button type="button" data-account-page="features">⚙️ Diğer işlemler</button>
+      <button type="button" data-account-page="admin" id="accountAdminTab" style="display:none">🛠️ Yönetim</button>
+    </nav>
+    <div class="account-page active" id="accountPageProfile"></div>
+    <div class="account-page" id="accountPageApplications"></div>
+    <div class="account-page" id="accountPageReports"><div class="account-page-heading"><h3>Şikâyetlerim</h3><p>Gönderdiğin ilan şikâyetlerinin durumunu buradan takip edebilirsin.</p></div><div id="myReportsList" class="feature-muted">Şikâyetlerin yükleniyor...</div></div>
+    <div class="account-page" id="accountPageListings"><div class="account-page-heading"><h3>İlanlarım</h3><p>Yayınladığın ilanları görüntüle ve yönet.</p><button class="feature-action" type="button" id="openMyListingsPage">İlanlarımı görüntüle →</button></div></div>
+    <div class="account-page" id="accountPageMessages"></div>
+    <div class="account-page" id="accountPageFeatures"></div>
+    <div class="account-page" id="accountPageAdmin"></div>`;
+  const style=document.createElement('style');
+  style.textContent=`.account-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:12px;background:#edf3ef;border:1px solid #dce7df;border-radius:14px}.account-tabs button{border:1px solid #d4e0d7;background:#fff;color:#234b3d;padding:10px 13px;border-radius:9px;font-weight:800;font-size:13px;cursor:pointer}.account-tabs button.active{background:#173f34;color:#fff;border-color:#173f34}.account-page{display:none}.account-page.active{display:block}.account-page-heading{background:#fff;border:1px solid #dce7df;border-radius:13px;padding:18px;margin-bottom:14px}.account-page-heading h3{margin:0 0 6px;color:#183b32}.account-page-heading p{margin:0 0 12px;color:#748078;font-size:13px}#accountPageProfile .profile-layout{display:grid;grid-template-columns:260px 1fr;gap:18px}#accountPageApplications .application-dashboard{margin:0}#accountPageFeatures #newFeaturesPanel{display:block!important}@media(max-width:700px){#accountPageProfile .profile-layout{grid-template-columns:1fr}.account-tabs{gap:6px}.account-tabs button{flex:1 1 calc(50% - 6px)}}`;
+  document.head.append(style);
+  const profileLayout=document.createElement('div');profileLayout.className='profile-layout';
+  profileLayout.append(side,form);hub.querySelector('#accountPageProfile').append(profileLayout);
+  hub.querySelector('#accountPageApplications').append(applications);
+  hub.querySelector('#accountPageMessages').append(messages);
+  hub.querySelector('#accountPageFeatures').append(features);
+  hub.querySelector('#accountPageAdmin').append(admin);
+  layout.remove();panel.prepend(hub);
+  hub.querySelectorAll('[data-account-page]').forEach(btn=>btn.addEventListener('click',()=>window.showAccountPage(btn.dataset.accountPage)));
+  window.showAccountPage=function(page){
+    hub.querySelectorAll('[data-account-page]').forEach(btn=>btn.classList.toggle('active',btn.dataset.accountPage===page));
+    hub.querySelectorAll('.account-page').forEach(section=>section.classList.toggle('active',section.id==='accountPage'+page.charAt(0).toUpperCase()+page.slice(1)));
+    if(page==='reports')loadMyReports();
+    if(page==='listings')document.getElementById('openMyListingsPage').onclick=()=>{listingView='mine';loadListings();document.getElementById('ilanlar').scrollIntoView({behavior:'smooth'});};
+  };
+  window.setAccountAdminVisible=visible=>{document.getElementById('accountAdminTab').style.display=visible?'':'none';};
+  async function loadMyReports(){
+    const host=document.getElementById('myReportsList');host.textContent='Şikâyetlerin yükleniyor...';
+    const {data,error}=await supabase.from('listing_reports').select('id,listing_id,reason,details,status,created_at').eq('reporter_id',currentUserId).order('created_at',{ascending:false});
+    if(error){host.textContent='Şikâyetler alınamadı: '+error.message;return;}
+    host.replaceChildren();
+    if(!data?.length){host.textContent='Henüz bir ilan şikâyeti göndermedin.';return;}
+    data.forEach(report=>{const item=document.createElement('article');item.className='application-item';const title=document.createElement('strong');title.textContent='İlan #'+report.listing_id+' · '+report.reason;const status=document.createElement('p');status.textContent='Durum: '+({pending:'İncelemede',reviewed:'İncelendi',resolved:'Sonuçlandı',ignored:'İşlem yapılmadı'}[report.status]||report.status||'Bekliyor');const date=document.createElement('p');date.textContent=new Date(report.created_at).toLocaleString('tr-TR');item.append(title,status,date);if(report.details){const detail=document.createElement('p');detail.textContent=report.details;item.append(detail);}host.append(item);});
+  }
+  window.showAccountPage('profile');
+})();
+
 let supabase = null;
 let currentUserId = null;
 let editingListingId = null;
@@ -381,6 +438,7 @@ async function signIn() {
 authButton.addEventListener('click', () => {
   if (authButton.textContent.trim() === 'Hesabım') {
     document.getElementById('hesap').scrollIntoView({ behavior: 'smooth' });
+    if (window.showAccountPage) window.showAccountPage('profile');
   } else {
     signIn();
   }
