@@ -856,7 +856,7 @@ async function loadSingleListingPage() {
   }
 }
 
-loadListings();
+if (!new URLSearchParams(window.location.search).get('ilan')) loadListings();
 loadSingleListingPage();
 
 document.getElementById('goMyListings').addEventListener('click', () => {
