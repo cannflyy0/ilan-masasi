@@ -978,6 +978,11 @@ async function loadSingleListingPage() {
     description.className = 'detail-description';
     description.textContent = item.description || 'Bu ilan için açıklama eklenmemiş.';
     page.append(heading, location, description);
+    const safetyNotice=document.createElement('div');safetyNotice.className='safety-notice';
+    const safetyIcon=document.createElement('div');safetyIcon.className='safety-icon';safetyIcon.textContent='🛡️';
+    const safetyText=document.createElement('div');const safetyTitle=document.createElement('strong');safetyTitle.textContent='Başvurmadan önce güvenliğini koru';
+    const safetyBody=document.createElement('p');safetyBody.textContent='İş veya başvuru için önceden para, kapora ya da doğrulama kodu gönderme. Kimlik, kart ve banka bilgilerini paylaşma. İşletmeyi ve iş adresini kendin doğrula.';
+    safetyText.append(safetyTitle,safetyBody);safetyNotice.append(safetyIcon,safetyText);page.append(safetyNotice);
     const actions = document.createElement('div');
     actions.className = 'detail-actions';
     if (item.contact) {
