@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://cannflyy0.github.io/ilan-masasi/sitemap.txt
 Sitemap: https://cannflyy0.github.io/ilan-masasi/sitemap.xml
