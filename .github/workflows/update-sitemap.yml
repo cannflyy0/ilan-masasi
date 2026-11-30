@@ -95,12 +95,13 @@ jobs:
           a{color:#20594d}.brand{font-weight:900;text-decoration:none}.tag{display:inline-block;margin-top:24px;padding:5px 11px;border-radius:20px;background:#edf3ee;color:#20594d;font-size:13px;font-weight:800}
           h1{font-size:clamp(27px,5vw,38px);line-height:1.2;color:#183b32;margin:14px 0 8px} .intro{color:#68736e}
           ul{list-style:none;padding:0;margin:24px 0}li{padding:16px 0;border-bottom:1px solid #e5e8e2}li a{font-weight:800;text-decoration:none;font-size:17px}li p{margin:5px 0 0;color:#68736e;font-size:13px}
-          .back{display:inline-block;margin-top:15px;padding:10px 14px;border-radius:9px;background:#123b35;color:white;text-decoration:none;font-weight:800}
+          .back{display:inline-block;margin-top:15px;padding:10px 14px;border-radius:9px;background:#123b35;color:white;text-decoration:none;font-weight:800}.safety{margin:22px 0;padding:15px;border:1px solid #f0d6a7;border-radius:12px;background:#fff9ed;color:#49371d}.safety p{margin:5px 0 0;font-size:13px;line-height:1.6}.back.report{background:#fff7f5;color:#963d32;border:1px solid #e5b8b1}
           </style></head><body><main>
           <a class="brand" href="${root}">İlan Masası</a><div class="tag">${esc(type)}</div>
           <h1>${esc(heading)}</h1><p class="intro">${esc(intro)}</p>
           <p><strong>${items.length}</strong> ilan listeleniyor.</p><ul>${cards}</ul>
-          <a class="back" href="${root}">Tüm ilanları görüntüle</a>
+          <aside class="safety"><strong>🛡️ Güvenli başvuru uyarısı</strong><p>İş veya başvuru için önceden para, kapora ya da doğrulama kodu göndermeyin. Kimlik, kart ve banka bilgilerinizi paylaşmayın. İşletmeyi ve iş adresini kendiniz doğrulayın.</p></aside>
+          <a class="back" href="${root}">Tüm ilanları görüntüle</a> <a class="back report" href="${esc(reportUrl)}">🚩 Bu ilanı şikâyet et</a>
           </main></body></html>`;
           }
 
@@ -128,6 +129,7 @@ jobs:
             for (const row of rows) {
               const id = encodeURIComponent(row.id);
               const pageUrl = root + 'ilan/' + id + '/';
+              const reportUrl = root + '?ilan=' + id;
               const title = plain(row.title) || 'İlan detayı';
               const category = plain(row.category) || 'Diğer';
               const cityName = plain(row.city) || '';
