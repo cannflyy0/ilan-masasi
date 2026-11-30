@@ -159,6 +159,7 @@ jobs:
           <h1>${esc(title)}</h1><div class="location">📍 ${esc(location)}</div>
           <div class="description">${esc(description || 'Bu ilan için henüz açıklama eklenmemiş.')}</div>
           <a class="action" href="${root}?ilan=${id}">İlanı görüntüle ve başvur</a>
+          <a class="action" href="${reportUrl}">🚩 Bu ilanı şikâyet et</a>
           <a class="action" href="${root}">Tüm ilanlara dön</a></main></body></html>`;
               fs.writeFileSync(target, html);
               urls.push('  <url><loc>' + pageUrl + '</loc>' + (date ? '<lastmod>' + date.slice(0, 10) + '</lastmod>' : '') + '</url>');
