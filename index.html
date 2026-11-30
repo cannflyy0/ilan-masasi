@@ -806,11 +806,50 @@ async function loadSingleListingPage() {
     message.textContent = 'Bu ilan kaldırılmış veya bağlantı hatalı olabilir.';
     page.append(heading, message);
   } else {
-    document.title = item.title + ' | İlan Masası';
-    const cleanDescription = (item.description || '').replace(/\\s+/g, ' ').trim();
-    if (descriptionMeta) descriptionMeta.content = (cleanDescription || item.title).slice(0, 155);
+    const cityLabel = [item.district, item.city].filter(Boolean).join(', ') || 'Türkiye';
+    const categoryLabel = item.category || 'İlan';
+    const listingTitle = (item.title || 'İlan detayı').trim();
+    const cleanDescription = String(item.description || '').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();
+    const seoDescription = (listingTitle + ' - ' + categoryLabel + ', ' + cityLabel + '. ' + (cleanDescription || 'İlan detaylarını ve iletişim bilgilerini İlan Masası üzerinde inceleyin.')).slice(0, 155);
+    const canonicalUrl = window.location.origin + window.location.pathname + '?ilan=' + encodeURIComponent(item.id);
+    document.title = listingTitle + ' - ' + categoryLabel + ' ' + cityLabel + ' | İlan Masası';
+    if (descriptionMeta) descriptionMeta.content = seoDescription;
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = window.location.origin + window.location.pathname + '?ilan=' + encodeURIComponent(item.id);
+    if (canonical) canonical.href = canonicalUrl;
+    const setMeta = (selector, attribute, value) => {
+      let meta = document.querySelector(selector);
+      if (!meta) {
+        meta = document.createElement('meta');
+        const parts = selector.match(/\\[(name|property)="([^"]+)"\\]/);
+        if (parts) meta.setAttribute(parts[1], parts[2]);
+        document.head.append(meta);
+      }
+      meta.setAttribute(attribute, value);
+    };
+    setMeta('meta[property="og:type"]', 'content', 'article');
+    setMeta('meta[property="og:title"]', 'content', document.title);
+    setMeta('meta[property="og:description"]', 'content', seoDescription);
+    setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+    setMeta('meta[name="twitter:card"]', 'content', 'summary');
+    setMeta('meta[name="twitter:title"]', 'content', document.title);
+    setMeta('meta[name="twitter:description"]', 'content', seoDescription);
+    const oldSchema = document.getElementById('listingSeoSchema');
+    if (oldSchema) oldSchema.remove();
+    const schema = document.createElement('script');
+    schema.id = 'listingSeoSchema';
+    schema.type = 'application/ld+json';
+    schema.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: document.title,
+      description: seoDescription,
+      url: canonicalUrl,
+      datePublished: item.created_at || undefined,
+      about: { '@type': 'Thing', name: categoryLabel },
+      spatialCoverage: { '@type': 'Place', name: cityLabel },
+      isPartOf: { '@type': 'WebSite', name: 'İlan Masası', url: 'https://cannflyy0.github.io/ilan-masasi/' }
+    });
+    document.head.append(schema);
     const category = document.createElement('span');
     category.className = 'detail-kicker';
     category.textContent = item.category || 'İlan';
