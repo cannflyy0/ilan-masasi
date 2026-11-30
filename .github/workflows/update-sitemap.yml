@@ -39,6 +39,22 @@ jobs:
             .replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c')
             .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
             .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'diger';
+          const normalized = value => slug(value).replace(/-/g, ' ');
+          const occupations = [
+            { name: 'Kurye', terms: ['kurye', 'paket servis'] },
+            { name: 'Şoför', terms: ['şoför', 'sofor', 'sürücü', 'surucu'] },
+            { name: 'Garson', terms: ['garson', 'servis elemanı', 'servis personeli'] },
+            { name: 'Kasiyer', terms: ['kasiyer'] },
+            { name: 'Depo Personeli', terms: ['depo', 'forklift'] },
+            { name: 'Temizlik Görevlisi', terms: ['temizlik'] },
+            { name: 'Tesisatçı', terms: ['tesisatçı', 'tesisatci', 'su tesisat'] },
+            { name: 'Elektrikçi', terms: ['elektrikçi', 'elektrikci', 'elektrik ustası', 'elektrik teknisyeni'] },
+            { name: 'Aşçı', terms: ['aşçı', 'asci', 'mutfak personeli'] },
+            { name: 'Kaynakçı', terms: ['kaynakçı', 'kaynakci'] },
+            { name: 'Güvenlik Görevlisi', terms: ['güvenlik', 'guvenlik'] },
+            { name: 'Satış Danışmanı', terms: ['satış danışmanı', 'satis danismani', 'satış temsilcisi'] },
+            { name: 'İnşaat İşçisi', terms: ['inşaat işçisi', 'insaat iscisi', 'kalıpçı', 'duvar ustası'] }
+          ];
 
           function pageHtml({ title, description, canonical, heading, intro, items, type }) {
             const schema = {
@@ -105,8 +121,9 @@ jobs:
 
             fs.rmSync('sehir', { recursive: true, force: true });
             fs.rmSync('kategori', { recursive: true, force: true });
+            fs.rmSync('meslek', { recursive: true, force: true });
             const urls = ['  <url><loc>' + root + '</loc></url>'];
-            const groups = { sehir: new Map(), kategori: new Map() };
+            const groups = { sehir: new Map(), kategori: new Map(), meslek: new Map() };
 
             for (const row of rows) {
               const id = encodeURIComponent(row.id);
@@ -151,6 +168,13 @@ jobs:
                 if (!groups[kind].has(key)) groups[kind].set(key, { name: value, items: [] });
                 groups[kind].get(key).items.push(item);
               }
+              const searchableText = normalized([title, category, description].join(' '));
+              for (const occupation of occupations) {
+                if (!occupation.terms.some(term => searchableText.includes(normalized(term)))) continue;
+                const key = slug(occupation.name);
+                if (!groups.meslek.has(key)) groups.meslek.set(key, { name: occupation.name, items: [] });
+                groups.meslek.get(key).items.push(item);
+              }
             }
 
             for (const [kind, groupMap] of Object.entries(groups)) {
@@ -159,16 +183,21 @@ jobs:
                 fs.mkdirSync(folder, { recursive: true });
                 const canonical = root + folder + '/';
                 const isCity = kind === 'sehir';
-                const heading = isCity ? group.name + ' İş İlanları ve Yerel İlanlar' : group.name + ' İlanları';
+                const isOccupation = kind === 'meslek';
+                const heading = isCity ? group.name + ' İş İlanları ve Yerel İlanlar'
+                  : isOccupation ? group.name + ' İş İlanları'
+                  : group.name + ' İlanları';
                 const description = (isCity
                   ? group.name + ' şehrindeki güncel iş ve yerel ilanları keşfedin.'
+                  : isOccupation ? group.name + ' pozisyonundaki güncel iş ilanlarını inceleyin, işverenlerle iletişime geçin ve başvuru yapın.'
                   : group.name + ' kategorisindeki güncel ilanları keşfedin ve başvuru yapın.').slice(0, 155);
                 const intro = isCity
                   ? group.name + ' şehrinde yayınlanan güncel ilanlar. İlan detaylarını inceleyebilir ve başvuru yapabilirsiniz.'
+                  : isOccupation ? group.name + ' pozisyonu için yayınlanan ilanlar. İş tanımını, konumu ve başvuru ayrıntılarını ilan sayfalarında inceleyin.'
                   : group.name + ' kategorisinde yayınlanan güncel ilanlar. İlan detaylarını inceleyebilir ve başvuru yapabilirsiniz.';
                 fs.writeFileSync(path.join(folder, 'index.html'), pageHtml({
                   title: heading + ' | İlan Masası', description, canonical, heading, intro,
-                  items: group.items, type: isCity ? 'Şehir ilanları' : 'Kategori ilanları'
+                  items: group.items, type: isCity ? 'Şehir ilanları' : isOccupation ? 'Meslek ilanları' : 'Kategori ilanları'
                 }));
                 urls.push('  <url><loc>' + canonical + '</loc></url>');
               }
@@ -179,19 +208,20 @@ jobs:
               urls.join('\n') + '\n</urlset>\n';
             fs.writeFileSync('sitemap.xml', xml);
             console.log('Generated ' + rows.length + ' listing pages, ' + groups.sehir.size +
-              ' city pages, ' + groups.kategori.size + ' category pages, and ' + urls.length + ' sitemap URLs.');
+              ' city pages, ' + groups.kategori.size + ' category pages, ' + groups.meslek.size +
+              ' occupation pages, and ' + urls.length + ' sitemap URLs.');
           }
           main().catch(error => { console.error(error); process.exit(1); });
           NODE
 
       - name: Commit generated pages when changed
         run: |
-          if git diff --quiet -- sitemap.xml ilan/ sehir/ kategori/; then
+          if git diff --quiet -- sitemap.xml ilan/ sehir/ kategori/ meslek/; then
             echo "SEO pages and sitemap are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A sitemap.xml ilan/ sehir/ kategori/
+          git add -A sitemap.xml ilan/ sehir/ kategori/ meslek/
           git commit -m "Generate listing, city and category SEO pages"
           git push
