@@ -185,11 +185,25 @@ main{padding:42px 0 65px}.head{margin-bottom:19px}.head h2{font-size:25px;margin
 
 /* Yeni özellikler */
 .feature-panel{background:#fff;border:1px solid #dce7df;border-radius:15px;padding:18px;margin:16px 0;box-shadow:0 5px 18px #173b2d08}.feature-panel h3{color:#183b32;margin:0 0 8px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feature-box{background:#f6faf7;border:1px solid #e0e9e3;border-radius:12px;padding:14px;min-width:0}.feature-box p,.feature-muted{font-size:12px;color:#6b7971;line-height:1.5}.feature-box input,.feature-box select,.feature-box textarea{width:100%;padding:10px;border:1px solid #dce6df;border-radius:8px;background:white;font:inherit;margin:5px 0 9px}.feature-action{border:0;border-radius:8px;padding:9px 12px;background:#20594d;color:white;font-weight:800;cursor:pointer}.feature-action.secondary{background:#eaf2ed;color:#20594d;border:1px solid #cadbd0}.feature-notice{padding:10px;background:#edf5ef;border-radius:9px;font-size:12px;color:#24523f;margin:8px 0}.job-feature-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.job-feature-actions button{border:1px solid #cbd9cf;background:#f7faf8;color:#20594d;border-radius:8px;padding:8px 10px;font-weight:800;font-size:12px}.verified-chip{display:inline-block;background:#e5f3e9;color:#246344;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:900;margin-left:6px}.featured-chip{display:inline-block;background:#fff0dc;color:#925015;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:900;margin-left:6px}.payment-center{border:1px solid #d9e7dd;border-radius:14px;padding:15px;background:linear-gradient(145deg,#f6faf7,#fff)}.payment-center>label{display:grid;gap:6px;margin:10px 0;font-size:12px;font-weight:750;color:#40534a}.payment-center input,.payment-center select,.payment-center textarea{width:100%;padding:11px;border:1px solid #d7e3da;border-radius:9px;background:#fff;font:inherit}.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.price-card{background:#fff;border:1px solid #dce7df;border-radius:11px;padding:11px;display:grid;gap:5px}.price-card b{font-size:12px;color:#214b3c}.price-card strong{font-size:16px;color:#a75c1e}.price-card small{font-size:10px;color:#718078}.bank-info{padding:12px;border-radius:10px;background:#eaf2ed;border:1px solid #d4e3d8;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.admin-settings{display:grid;gap:10px;background:#fff;color:#183b32;padding:14px;border-radius:12px}.admin-settings label{display:grid;gap:5px;font-size:12px;font-weight:750}.admin-settings input{padding:10px;border:1px solid #d5e2d9;border-radius:8px}@media(max-width:600px){.price-grid{grid-template-columns:1fr}}.admin-panel{display:none;background:#102f29;color:#eef8f1;border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 12px 30px #102f2922}.admin-panel h3,.admin-panel h4{color:#fff;margin:0 0 10px}.admin-panel p{color:#c4d8ce}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.admin-stat{background:#1b443a;border:1px solid #386052;border-radius:12px;padding:12px}.admin-stat small{display:block;color:#bdd2c6;font-size:10px}.admin-stat strong{display:block;font-size:23px;color:#fff}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.admin-tabs button,.admin-row button{border:0;border-radius:8px;padding:9px 12px;font-weight:800;cursor:pointer}.admin-tabs button{background:#e1eee6;color:#173c32}.admin-row{background:#fff;color:#19382f;border-radius:11px;padding:13px;margin:9px 0}.admin-row p{color:#5e7067;margin:5px 0}.admin-row .approve{background:#1f7552;color:#fff}.admin-row .reject{background:#f4e6e3;color:#963d32}.admin-row .danger{background:#963d32;color:#fff}.admin-empty{color:#d0e1d7;padding:10px}@media(max-width:600px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-panel{padding:14px}}@media(max-width:600px){.feature-grid{grid-template-columns:1fr}.feature-panel{padding:13px}}
+
+/* Google tarafından taranabilir ilan detay sayfaları */
+.listing-title-link{color:#183b32;text-decoration:none}
+.listing-title-link:hover{text-decoration:underline;color:#24634e}
+.listing-detail{max-width:850px;margin:0 auto 30px;background:#fff;border:1px solid #dce7df;border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 28px #173b2d0c}
+.listing-detail .detail-kicker{display:inline-block;color:#28604a;background:#eaf3ed;border-radius:30px;padding:7px 11px;font-size:11px;font-weight:900;letter-spacing:.5px}
+.listing-detail h1{font-size:clamp(26px,5vw,38px);line-height:1.2;color:#183b32;margin:17px 0 12px}
+.listing-detail .detail-location{font-size:14px;color:#68736e;margin-bottom:22px}
+.listing-detail .detail-description{font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;color:#34443b}
+.listing-detail .detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.listing-detail .detail-actions a,.listing-detail .detail-actions button{display:inline-block;border:0;border-radius:9px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;background:#123b35;color:#fff}
+.listing-detail .detail-actions .detail-back{background:#edf3ee;color:#1d5948;border:1px solid #d5e2d9}
+
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#">İlan <span>Masası</span></a><nav><a href="#kategoriler">Kategoriler</a><a href="#ilanlar">İlanları keşfet</a><button class="login" id="authButton" type="button">Giriş yap</button><a class="post" href="#ilanver">+ Ücretsiz İlan Ver</a></nav></div></header>
 <section class="hero"><div class="wrap"><h1>Aradığın iş, aradığın insan burada.</h1><p>İş ve hizmet fırsatlarını tek masada buluşturuyoruz.</p><form class="search" onsubmit="event.preventDefault();document.getElementById('ilanlar').scrollIntoView({behavior:'smooth'})"><input placeholder="Ne arıyorsun? Örn. garson, günlük iş, tesisatçı" aria-label="İlan ara"><select aria-label="Şehir"><option>Türkiye geneli</option><option>Balıkesir</option><option>İstanbul</option><option>İzmir</option><option>Ankara</option></select><button>İlan Ara</button></form></div></section>
 <main class="wrap">
+<section id="seoListingDetail" class="listing-detail" style="display:none" aria-live="polite"></section>
 <section id="kategoriler"><div class="head"><h2>Ne arıyorsun?</h2><p>Sana uygun ilan türünü seç.</p></div><div class="categories">
 <a class="cat" href="#ilanlar"><div class="emoji">💼</div><h3>İş İlanları</h3><p>İş fırsatlarını keşfet</p></a>
 <a class="cat" href="#ilanlar"><div class="emoji">🙋</div><h3>İş Arıyorum</h3><p>Kendini ve deneyimini tanıt</p></a>
@@ -635,7 +649,12 @@ function renderListings(rows) {
     tag.textContent = item.category.toLocaleUpperCase('tr-TR');
     if(item.featuredActive){const chip=document.createElement('span');chip.className='featured-chip';chip.textContent='🚀 ÖNE ÇIKAN';tag.append(chip);}
     const title = document.createElement('h3');
-    title.textContent = item.title;
+    const titleLink = document.createElement('a');
+    titleLink.className = 'listing-title-link';
+    titleLink.href = '?ilan=' + encodeURIComponent(item.id);
+    titleLink.textContent = item.title;
+    titleLink.setAttribute('aria-label', item.title + ' ilan detayını görüntüle');
+    title.append(titleLink);
     const description = document.createElement('p');
     description.textContent = item.description;
     const meta = document.createElement('div');
@@ -764,7 +783,81 @@ async function loadListings() {
   renderListings(visibleRows);
 }
 
+
+async function loadSingleListingPage() {
+  const listingId = new URLSearchParams(window.location.search).get('ilan');
+  if (!listingId) return;
+  const main = document.querySelector('main.wrap');
+  const page = document.getElementById('seoListingDetail');
+  page.style.display = 'block';
+  Array.from(main.children).forEach(child => { if (child !== page) child.style.display = 'none'; });
+  page.textContent = 'İlan yükleniyor...';
+  document.title = 'İlan yükleniyor | İlan Masası';
+  const descriptionMeta = document.querySelector('meta[name="description"]');
+  if (descriptionMeta) descriptionMeta.content = 'İlan Masası üzerinde yayınlanan güncel ilan detayları.';
+  const { data: item, error } = await supabase.from('listings')
+    .select('id,user_id,category,title,description,city,district,contact,created_at')
+    .eq('id', listingId).maybeSingle();
+  page.replaceChildren();
+  if (error || !item) {
+    const heading = document.createElement('h1');
+    heading.textContent = 'İlan bulunamadı';
+    const message = document.createElement('p');
+    message.textContent = 'Bu ilan kaldırılmış veya bağlantı hatalı olabilir.';
+    page.append(heading, message);
+  } else {
+    document.title = item.title + ' | İlan Masası';
+    const cleanDescription = (item.description || '').replace(/\\s+/g, ' ').trim();
+    if (descriptionMeta) descriptionMeta.content = (cleanDescription || item.title).slice(0, 155);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = window.location.origin + window.location.pathname + '?ilan=' + encodeURIComponent(item.id);
+    const category = document.createElement('span');
+    category.className = 'detail-kicker';
+    category.textContent = item.category || 'İlan';
+    const heading = document.createElement('h1');
+    heading.textContent = item.title || 'İlan detayı';
+    const location = document.createElement('div');
+    location.className = 'detail-location';
+    location.textContent = '📍 ' + (item.city || 'Türkiye') + (item.district ? ' · ' + item.district : '');
+    const description = document.createElement('p');
+    description.className = 'detail-description';
+    description.textContent = item.description || 'Bu ilan için açıklama eklenmemiş.';
+    page.append(category, heading, location, description);
+    const actions = document.createElement('div');
+    actions.className = 'detail-actions';
+    if (item.contact) {
+      const digits = String(item.contact).replace(/[^0-9]/g, '');
+      if (digits.length >= 10 && digits.length <= 15) {
+        let dial = digits;
+        if (dial.startsWith('00')) dial = dial.slice(2);
+        else if (dial.startsWith('0') && dial.length === 11) dial = '90' + dial.slice(1);
+        const phone = document.createElement('a');
+        phone.href = 'tel:+' + dial;
+        phone.textContent = '📞 İletişime geç';
+        actions.append(phone);
+      }
+    }
+    if (item.category === 'İş İlanı') {
+      const apply = document.createElement('button');
+      apply.type = 'button';
+      apply.textContent = currentUserId ? 'Başvur' : 'Giriş yap ve başvur';
+      apply.addEventListener('click', () => {
+        if (currentUserId) applyToListing(item);
+        else window.location.href = './#hesap';
+      });
+      actions.append(apply);
+    }
+    const back = document.createElement('a');
+    back.className = 'detail-back';
+    back.href = './';
+    back.textContent = '← Tüm ilanlara dön';
+    actions.append(back);
+    page.append(actions);
+  }
+}
+
 loadListings();
+loadSingleListingPage();
 
 document.getElementById('goMyListings').addEventListener('click', () => {
   listingView = 'mine';
