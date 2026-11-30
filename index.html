@@ -418,12 +418,15 @@ let currentProfile = null;
 
 let supabase = null;
 let currentUserId = null;
+let notificationPollHandle = null;
 let editingListingId = null;
 let listingView = 'all';
 const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('_BURAYA') && !SUPABASE_ANON_KEY.includes('_BURAYA');
 
 function showUser(user) {
   currentUserId = user?.id || null;
+  if(user&&!notificationPollHandle)notificationPollHandle=setInterval(pollJobNotifications,60000);
+  if(!user&&notificationPollHandle){clearInterval(notificationPollHandle);notificationPollHandle=null;}
   if (user) {
     authStatus.textContent = 'Google hesabınla giriş yaptın.';
     loginPanel.style.display = 'none';
@@ -830,7 +833,7 @@ async function loadApplicationDashboard() {
       own.forEach(app=>{
         const box=document.createElement('div');box.className='application-item';
         const h=document.createElement('strong');h.textContent='İlan #'+app.listing_id;
-        const p=document.createElement('p');p.textContent='Durum: '+(app.status==='pending'?'İşverenin incelemesini bekliyor':app.status);
+        const p=document.createElement('p');p.textContent='Durum: '+({pending:'İşverenin incelemesini bekliyor',reviewing:'Değerlendiriliyor',accepted:'Olumlu sonuçlandı',rejected:'Olumsuz sonuçlandı'}[app.status]||app.status||'İşverenin incelemesini bekliyor');
         box.append(h,p);mine.append(box);
       });
     }
@@ -1049,6 +1052,7 @@ function startEdit(item) {
   submitListing.textContent = 'Değişiklikleri kaydet';
   cancelEdit.style.display = 'inline-block';
   listingMessage.textContent = 'İlanını düzenliyorsun.';
+  document.getElementById('ilanver').classList.add('is-open');
   document.getElementById('ilanver').scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -1065,7 +1069,7 @@ async function deleteListing(id) {
   await loadListings();
 }
 
-async function saveJobAlert(){
+async async function saveJobAlert(){
   if(!supabase||!currentUserId){alert('İş alarmı oluşturmak için giriş yapmalısın.');return;}
   const keyword=document.getElementById('alertKeyword').value.trim()||null,city=document.getElementById('alertCity').value.trim()||null,category=document.getElementById('alertCategory').value||null;
   if(!keyword&&!city&&!category){alert('En az bir meslek, şehir veya kategori gir.');return;}
