@@ -206,7 +206,7 @@ main{padding:42px 0 65px}.discovery-section,.guide-section{margin:38px 0}.discov
 \n/* Ziyaretçiyi ilan vermeye ve ilan keşfetmeye yönlendiren ana CTA alanı */\n.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:19px}.hero-primary,.hero-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 17px;border-radius:10px;font-weight:850;font-size:14px}.hero-primary{background:var(--orange);color:#26352f;box-shadow:0 5px 15px #081f1b30}.hero-secondary{border:1px solid #a9c2b6;color:white;background:#ffffff0d}.hero-points{display:flex;gap:17px;flex-wrap:wrap;margin-top:17px;color:#d8e7df;font-size:12px;font-weight:650}.hero-points span{white-space:nowrap}.create-listing-section{scroll-margin-top:18px}#ilanlar{scroll-margin-top:18px}@media(max-width:520px){.hero-actions{display:grid;grid-template-columns:1fr 1fr}.hero-primary,.hero-secondary{padding:0 10px;font-size:12px;text-align:center}.hero-points{gap:8px 13px;font-size:11px}.hero{padding-bottom:43px}}\n
 /* Güven ve ilan şikâyet sistemi */
 .safety-notice{display:flex;gap:13px;align-items:flex-start;margin:26px 0;padding:16px;border:1px solid #f0d6a7;border-radius:14px;background:#fff9ed;color:#49371d}.safety-notice strong{display:block;margin-bottom:5px;color:#49371d}.safety-notice p{margin:0;color:#66583e;font-size:13px;line-height:1.65}.safety-icon{font-size:27px}.verified-badge{display:inline-flex;align-items:center;gap:4px;margin:0 0 9px;padding:5px 9px;border-radius:20px;background:#e8f5ed;color:#17633e;font-size:11px;font-weight:900}.report-listing{margin-top:10px;border:1px solid #e5b8b1;border-radius:8px;background:#fff7f5;color:#963d32;padding:8px 11px;font-weight:800;cursor:pointer}.listing-report-status{font-size:12px;color:#65746b;margin-top:7px}
-body.account-only .hero,body.account-only main>section:not(#hesap),body.account-only footer{display:none!important}body.account-only main{padding-top:24px}body.account-only #hesap{display:block!important;margin-top:0!important;min-height:70vh}body.account-only #hesap>.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}body.account-only .account-home-link{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #dce7df;border-radius:9px;color:#234b3d;background:#fff;font-weight:800;text-decoration:none}
+body:not(.account-only) #hesap{display:none!important}body.account-only .hero,body.account-only main>section:not(#hesap),body.account-only footer{display:none!important}body.account-only main{padding-top:24px}body.account-only #hesap{display:block!important;margin-top:0!important;min-height:70vh}body.account-only #hesap>.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}body.account-only .account-home-link{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #dce7df;border-radius:9px;color:#234b3d;background:#fff;font-weight:800;text-decoration:none}
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -563,8 +563,8 @@ document.getElementById('sendPromotion').addEventListener('click',async()=>{cons
 async function loadAdminPanel(){
  const panel=document.getElementById('adminPanel');if(!supabase||!currentUserId){panel.style.display='none';return;}
  const {data:isAdmin,error:adminError}=await supabase.rpc('is_ilan_masasi_admin');
- if(adminError||!isAdmin){panel.style.display='none';return;}
- panel.style.display='block';
+ if(adminError||!isAdmin){panel.style.display='none';if(window.setAccountAdminVisible)window.setAccountAdminVisible(false);return;}
+ panel.style.display='block';if(window.setAccountAdminVisible)window.setAccountAdminVisible(true);
  const [u,l,a,v]=await Promise.all([
   supabase.from('profiles').select('id',{count:'exact',head:true}),
   supabase.from('listings').select('id',{count:'exact',head:true}),
