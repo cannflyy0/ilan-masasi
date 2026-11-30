@@ -1069,7 +1069,7 @@ async function deleteListing(id) {
   await loadListings();
 }
 
-async async function saveJobAlert(){
+async function saveJobAlert(){
   if(!supabase||!currentUserId){alert('İş alarmı oluşturmak için giriş yapmalısın.');return;}
   const keyword=document.getElementById('alertKeyword').value.trim()||null,city=document.getElementById('alertCity').value.trim()||null,category=document.getElementById('alertCategory').value||null;
   if(!keyword&&!city&&!category){alert('En az bir meslek, şehir veya kategori gir.');return;}
