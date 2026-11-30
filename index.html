@@ -198,7 +198,33 @@ main{padding:42px 0 65px}.head{margin-bottom:19px}.head h2{font-size:25px;margin
 .listing-detail .detail-actions a,.listing-detail .detail-actions button{display:inline-block;border:0;border-radius:9px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;background:#123b35;color:#fff}
 .listing-detail .detail-actions .detail-back{background:#edf3ee;color:#1d5948;border:1px solid #d5e2d9}
 
-</style></head>
+</style><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cannflyy0.github.io/ilan-masasi/#organization",
+      "name": "İlan Masası",
+      "url": "https://cannflyy0.github.io/ilan-masasi/",
+      "description": "Türkiye genelinde iş ilanları, eleman arayanlar ve yerel ilanlar için ilan platformu."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cannflyy0.github.io/ilan-masasi/#website",
+      "name": "İlan Masası",
+      "alternateName": "İlan Masası - İş ve Yerel İlanlar",
+      "url": "https://cannflyy0.github.io/ilan-masasi/",
+      "inLanguage": "tr-TR",
+      "publisher": {
+        "@id": "https://cannflyy0.github.io/ilan-masasi/#organization"
+      }
+    }
+  ]
+}
+</script>
+
+</head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#">İlan <span>Masası</span></a><nav><a href="#kategoriler">Kategoriler</a><a href="#ilanlar">İlanları keşfet</a><button class="login" id="authButton" type="button">Giriş yap</button><a class="post" href="#ilanver">+ Ücretsiz İlan Ver</a></nav></div></header>
 <section class="hero"><div class="wrap"><h1>Aradığın iş, aradığın insan burada.</h1><p>İş ve hizmet fırsatlarını tek masada buluşturuyoruz.</p><form class="search" onsubmit="event.preventDefault();document.getElementById('ilanlar').scrollIntoView({behavior:'smooth'})"><input placeholder="Ne arıyorsun? Örn. garson, günlük iş, tesisatçı" aria-label="İlan ara"><select aria-label="Şehir"><option>Türkiye geneli</option><option>Balıkesir</option><option>İstanbul</option><option>İzmir</option><option>Ankara</option></select><button>İlan Ara</button></form></div></section>
