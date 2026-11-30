@@ -284,7 +284,8 @@ function showUser(user) {
 if (configured) {
   supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const { data: { session } } = await supabase.auth.getSession();
-  showUser(session?.user || null);\n  if(session?.user){setTimeout(loadNewFeatures,500);}
+  showUser(session?.user || null);
+  if(session?.user){setTimeout(loadNewFeatures,500);}
   supabase.auth.onAuthStateChange((_event, session) => {
     showUser(session?.user || null);
     if(session?.user)setTimeout(loadNewFeatures,500);
@@ -349,7 +350,8 @@ async function loadProfile() {
   document.getElementById('cvSummary').value = currentProfile.cv_summary || '';
   document.getElementById('cvExperience').value = currentProfile.cv_experience || '';
   document.getElementById('cvSkills').value = currentProfile.cv_skills || '';
-  document.getElementById('cvEducation').value = currentProfile.cv_education || '';\n  document.getElementById('cvPublic').checked = currentProfile.cv_public === true;
+  document.getElementById('cvEducation').value = currentProfile.cv_education || '';
+  document.getElementById('cvPublic').checked = currentProfile.cv_public === true;
   showAvatar(currentProfile.avatar_url, currentProfile.display_name);
 }
 
@@ -385,7 +387,8 @@ profileForm.addEventListener('submit', async (event) => {
     cv_summary: document.getElementById('cvSummary').value.trim() || null,
     cv_experience: document.getElementById('cvExperience').value.trim() || null,
     cv_skills: document.getElementById('cvSkills').value.trim() || null,
-    cv_education: document.getElementById('cvEducation').value.trim() || null,\n    cv_public: document.getElementById('cvPublic').checked,
+    cv_education: document.getElementById('cvEducation').value.trim() || null,
+    cv_public: document.getElementById('cvPublic').checked,
     avatar_url: currentProfile?.avatar_url || null,
     updated_at: new Date().toISOString()
   };
@@ -412,7 +415,8 @@ async function loadNewFeatures(){if(!supabase||!currentUserId)return;
 }
 document.getElementById('sendVerification').addEventListener('click',async()=>{if(!currentUserId){alert('Önce giriş yapmalısın.');return;}const business_name=document.getElementById('verifyBusinessName').value.trim();if(!business_name){alert('İşletme adını yaz.');return;}const {error}=await supabase.from('verification_requests').insert({user_id:currentUserId,business_name,contact_phone:document.getElementById('verifyPhone').value.trim()||null,details:document.getElementById('verifyDetails').value.trim()||null});document.getElementById('verificationStatus').textContent=error?'Başvuru gönderilemedi: '+error.message:'Başvurun alındı. İnceleme sonrası durumunu burada görebilirsin.';if(!error)loadNewFeatures();});
 document.getElementById('sendPromotion').addEventListener('click',async()=>{const listing_id=Number(document.getElementById('promotionListing').value);if(!listing_id){alert('Önce bir ilan seç.');return;}const option=document.getElementById('promotionPackage').selectedOptions[0];const {error}=await supabase.from('promotion_requests').insert({user_id:currentUserId,listing_id,package_name:option.value,duration_days:Number(option.dataset.days)});document.getElementById('promotionStatus').textContent=error?'Talep gönderilemedi: '+error.message:'Talebin alındı. Bu işlem henüz ödeme oluşturmaz.';if(!error)loadNewFeatures();});
-\nasync function applyToListing(item) {
+
+async function applyToListing(item) {
   if (!supabase || !currentUserId) return;
   const { data: existing } = await supabase.from('applications').select('id').eq('listing_id', item.id).eq('applicant_id', currentUserId).maybeSingle();
   if (existing) { alert('Bu ilana zaten başvurdun.'); return; }
@@ -570,7 +574,8 @@ function renderListings(rows) {
     const meta = document.createElement('div');
     meta.className = 'meta';
     meta.textContent = '📍 ' + item.city + (item.district ? ' · ' + item.district : '');
-    card.append(tag, title, description, meta);\n    if(item.user_id!==currentUserId){const acts=document.createElement('div');acts.className='job-feature-actions';const fav=document.createElement('button');fav.type='button';fav.textContent='☆ Favorilere ekle';fav.addEventListener('click',async()=>{if(!currentUserId){alert('Favori eklemek için giriş yapmalısın.');return;}const {data:old}=await supabase.from('favorites').select('id').eq('user_id',currentUserId).eq('listing_id',item.id).maybeSingle();if(old){const {error}=await supabase.from('favorites').delete().eq('id',old.id);if(!error)fav.textContent='☆ Favorilere ekle';}else{const {error}=await supabase.from('favorites').insert({user_id:currentUserId,listing_id:item.id});if(!error)fav.textContent='★ Favorilerde';else alert('Favori eklenemedi: '+error.message);}loadNewFeatures();});acts.append(fav);card.append(acts);supabase.from('listing_views').insert({listing_id:item.id,viewer_id:currentUserId||null}).then(()=>{});}
+    card.append(tag, title, description, meta);
+    if(item.user_id!==currentUserId){const acts=document.createElement('div');acts.className='job-feature-actions';const fav=document.createElement('button');fav.type='button';fav.textContent='☆ Favorilere ekle';fav.addEventListener('click',async()=>{if(!currentUserId){alert('Favori eklemek için giriş yapmalısın.');return;}const {data:old}=await supabase.from('favorites').select('id').eq('user_id',currentUserId).eq('listing_id',item.id).maybeSingle();if(old){const {error}=await supabase.from('favorites').delete().eq('id',old.id);if(!error)fav.textContent='☆ Favorilere ekle';}else{const {error}=await supabase.from('favorites').insert({user_id:currentUserId,listing_id:item.id});if(!error)fav.textContent='★ Favorilerde';else alert('Favori eklenemedi: '+error.message);}loadNewFeatures();});acts.append(fav);card.append(acts);supabase.from('listing_views').insert({listing_id:item.id,viewer_id:currentUserId||null}).then(()=>{});}
     if (item.contact) {
       const digits = item.contact.replace(/[^0-9]/g, '');
       const isPhone = digits.length >= 10 && digits.length <= 15;
