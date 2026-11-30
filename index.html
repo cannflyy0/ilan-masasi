@@ -287,6 +287,7 @@ if (configured) {
   showUser(session?.user || null);\n  if(session?.user){setTimeout(loadNewFeatures,500);}
   supabase.auth.onAuthStateChange((_event, session) => {
     showUser(session?.user || null);
+    if(session?.user)setTimeout(loadNewFeatures,500);
     // Kullanıcı giriş/çıkış yaptığında ilan kartlarını sahiplik bilgisiyle yeniden çiz.
     if (typeof loadListings === 'function') loadListings();
   });
@@ -455,6 +456,9 @@ async function loadApplicationDashboard() {
           const h=document.createElement('strong');h.textContent='Yeni aday başvurusu';
           const p=document.createElement('p');p.textContent='Başvuru tarihi: '+new Date(app.created_at).toLocaleString('tr-TR');
           details.append(h,p);
+          const {data:cv}=await supabase.rpc('get_public_candidate_profile',{candidate_id:app.applicant_id});
+          if(cv?.length){const c=cv[0];const cvText=[c.display_name,c.cv_summary,c.cv_experience,c.cv_skills,c.cv_education].filter(Boolean).join(' · ');const cvLine=document.createElement('p');cvLine.textContent='Özgeçmiş: '+cvText;cvLine.style.cssText='white-space:pre-wrap;max-width:560px';details.append(cvLine);}
+          else{const privacy=document.createElement('p');privacy.textContent='Aday özgeçmişini henüz işverenlerle paylaşmadı.';details.append(privacy);}
           const b=document.createElement('button');b.textContent='Adayla görüş →';
           b.addEventListener('click',()=>startConversation(app));
           box.append(details,b);group.append(box);
