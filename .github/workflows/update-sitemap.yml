@@ -101,7 +101,7 @@ jobs:
           <h1>${esc(heading)}</h1><p class="intro">${esc(intro)}</p>
           <p><strong>${items.length}</strong> ilan listeleniyor.</p><ul>${cards}</ul>
           <aside class="safety"><strong>🛡️ Güvenli başvuru uyarısı</strong><p>İş veya başvuru için önceden para, kapora ya da doğrulama kodu göndermeyin. Kimlik, kart ve banka bilgilerinizi paylaşmayın. İşletmeyi ve iş adresini kendiniz doğrulayın.</p></aside>
-          <a class="back" href="${root}">Tüm ilanları görüntüle</a> <a class="back report" href="${esc(reportUrl)}">🚩 Bu ilanı şikâyet et</a>
+          <a class="back" href="${root}">Tüm ilanları görüntüle</a>
           </main></body></html>`;
           }
 
