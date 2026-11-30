@@ -150,6 +150,30 @@ main{padding:42px 0 65px}.head{margin-bottom:19px}.head h2{font-size:25px;margin
 .ad-slot.ad-inline.ad-creative{min-height:116px;padding:20px 22px}
 .ad-slot.ad-inline .ad-mark{width:48px;height:48px;flex-basis:48px;font-size:24px}
 @media(max-width:600px){.ad-slot.ad-creative{padding:25px 17px 17px;gap:10px;flex-direction:row;align-items:center}.ad-slot .ad-mark{width:48px;height:48px;flex-basis:48px;font-size:23px}.ad-slot.ad-creative p{font-size:11px}.ad-slot.ad-creative strong{font-size:16px}.ad-slot .ad-cta{margin-top:9px;padding:8px 10px}}
+
+/* Özgeçmiş alanı: profil tasarımıyla uyumlu kart düzeni */
+#profileForm #cvSummary,
+#profileForm #cvExperience,
+#profileForm #cvSkills,
+#profileForm #cvEducation{background:linear-gradient(145deg,#fbfdfb,#f3f8f4);border:1px solid #d5e3d9!important;border-radius:12px!important}
+#profileForm #cvSummary,
+#profileForm #cvExperience{min-height:112px;line-height:1.55}
+#profileForm #cvSummary:focus,
+#profileForm #cvExperience:focus,
+#profileForm #cvSkills:focus,
+#profileForm #cvEducation:focus{background:#fff}
+#profileForm .form-section-title{box-shadow:inset 0 0 0 1px #e0eae2}
+#profileForm label:has(#cvSummary),
+#profileForm label:has(#cvExperience),
+#profileForm label:has(#cvSkills),
+#profileForm label:has(#cvEducation){background:#f7faf7;border:1px solid #e1eae3;border-radius:12px;padding:12px}
+@media(max-width:700px){
+ #profileForm label:has(#cvSummary),
+ #profileForm label:has(#cvExperience),
+ #profileForm label:has(#cvSkills),
+ #profileForm label:has(#cvEducation){padding:10px}
+}
+
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#">İlan <span>Masası</span></a><nav><a href="#kategoriler">Kategoriler</a><a href="#ilanlar">İlanları keşfet</a><button class="login" id="authButton" type="button">Giriş yap</button><a class="post" href="#ilanver">+ Ücretsiz İlan Ver</a></nav></div></header>
@@ -579,7 +603,6 @@ function renderListings(rows) {
       const ad = document.createElement('div');
       ad.className = 'ad-slot ad-inline';
       ad.setAttribute('aria-label', 'Reklam alanı');
-      const copy = document.createElement('div');
       const heading = document.createElement('strong');
       heading.textContent = renderedCount === 3 ? 'İşini büyütmek için doğru ekipmanı keşfet.' : 'Yeni fırsatlara daha hızlı ulaş.';
       const detail = document.createElement('p');
