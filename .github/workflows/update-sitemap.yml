@@ -1,0 +1,134 @@
+name: Update listing SEO pages and sitemap
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate static listing pages and sitemap
+        env:
+          SUPABASE_URL: https://btdcllodqzotgwcgbhdb.supabase.co
+          SUPABASE_KEY: sb_publishable_FREePUlRTV-RSc4Nvppfig_1rqZkQ05
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const base = process.env.SUPABASE_URL.replace(/\/$/, '');
+          const headers = { apikey: process.env.SUPABASE_KEY, Authorization: 'Bearer ' + process.env.SUPABASE_KEY };
+          const rows = [];
+          let offset = 0;
+          const pageSize = 1000;
+          const root = 'https://cannflyy0.github.io/ilan-masasi/';
+
+          const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+          }[ch]));
+          const plain = value => String(value ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
+          async function main() {
+            while (true) {
+              const url = new URL(base + '/rest/v1/listings');
+              url.searchParams.set('select', 'id,title,category,description,city,district,created_at');
+              url.searchParams.set('order', 'created_at.desc');
+              url.searchParams.set('limit', String(pageSize));
+              url.searchParams.set('offset', String(offset));
+              const response = await fetch(url, { headers });
+              if (!response.ok) throw new Error('Supabase API ' + response.status + ': ' + await response.text());
+              const page = await response.json();
+              rows.push(...page);
+              if (page.length < pageSize) break;
+              offset += pageSize;
+            }
+
+            const urls = ['  <url><loc>' + root + '</loc></url>'];
+            for (const row of rows) {
+              const id = encodeURIComponent(row.id);
+              const pageUrl = root + 'ilan/' + id + '/';
+              const title = plain(row.title) || 'İlan detayı';
+              const category = plain(row.category) || 'İlan';
+              const city = [plain(row.district), plain(row.city)].filter(Boolean).join(', ') || 'Türkiye';
+              const description = plain(row.description);
+              const seoDescription = (title + ' - ' + category + ', ' + city + '. ' + (description || 'İlan detaylarını İlan Masası üzerinde inceleyin.')).slice(0, 155);
+              const date = row.created_at ? new Date(row.created_at).toISOString() : '';
+              const target = path.join('ilan', String(row.id), 'index.html');
+              fs.mkdirSync(path.dirname(target), { recursive: true });
+
+              const schema = {
+                '@context': 'https://schema.org',
+                '@type': 'WebPage',
+                name: title + ' - ' + category + ' ' + city + ' | İlan Masası',
+                description: seoDescription,
+                url: pageUrl,
+                ...(date ? { datePublished: date } : {}),
+                isPartOf: { '@type': 'WebSite', name: 'İlan Masası', url: root }
+              };
+
+              const html = `<!doctype html>
+          <html lang="tr">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta name="robots" content="index,follow">
+          <title>${esc(schema.name)}</title>
+          <meta name="description" content="${esc(seoDescription)}">
+          <link rel="canonical" href="${esc(pageUrl)}">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="${esc(schema.name)}">
+          <meta property="og:description" content="${esc(seoDescription)}">
+          <meta property="og:url" content="${esc(pageUrl)}">
+          <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
+          <style>
+          body{margin:0;background:#f5f4ee;color:#202925;font:16px system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+          main{max-width:780px;width:90%;margin:48px auto;background:#fff;padding:clamp(22px,5vw,42px);border:1px solid #e1e8e1;border-radius:18px;box-shadow:0 10px 35px #173b2d10}
+          .brand{font-weight:900;color:#20594d;text-decoration:none}.tag{display:inline-block;margin-top:28px;padding:6px 11px;border-radius:20px;background:#edf3ee;color:#20594d;font-size:13px;font-weight:800}
+          h1{font-size:clamp(27px,5vw,38px);line-height:1.2;color:#183b32;margin:15px 0}
+          .location{color:#68736e;font-size:14px}.description{white-space:pre-wrap;overflow-wrap:anywhere;margin:26px 0}
+          a.action{display:inline-block;margin:8px 8px 0 0;padding:11px 16px;border-radius:9px;background:#123b35;color:#fff;text-decoration:none;font-weight:800}
+          a.secondary{background:#edf3ee;color:#20594d}
+          </style>
+          </head>
+          <body><main>
+          <a class="brand" href="${root}">İlan Masası</a>
+          <div class="tag">${esc(category)}</div>
+          <h1>${esc(title)}</h1>
+          <div class="location">📍 ${esc(city)}</div>
+          <div class="description">${esc(description || 'Bu ilan için henüz açıklama eklenmemiş.')}</div>
+          <a class="action" href="${root}?ilan=${id}">İlanı görüntüle ve başvur</a>
+          <a class="action secondary" href="${root}">Tüm ilanlara dön</a>
+          </main></body></html>
+          `;
+              fs.writeFileSync(target, html);
+              urls.push('  <url><loc>' + pageUrl + '</loc>' + (date ? '<lastmod>' + date.slice(0, 10) + '</lastmod>' : '') + '</url>');
+            }
+
+            const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+              urls.join('\n') + '\n</urlset>\n';
+            fs.writeFileSync('sitemap.xml', xml);
+            console.log('Generated ' + rows.length + ' static listing pages and sitemap URLs.');
+          }
+
+          main().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
+      - name: Commit generated pages when changed
+        run: |
+          if git diff --quiet -- sitemap.xml ilan/; then
+            echo "SEO pages and sitemap are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml ilan/
+          git commit -m "Generate static SEO pages for listings"
+          git push
