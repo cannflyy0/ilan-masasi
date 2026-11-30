@@ -809,7 +809,7 @@ async function loadSingleListingPage() {
     const cityLabel = [item.district, item.city].filter(Boolean).join(', ') || 'Türkiye';
     const categoryLabel = item.category || 'İlan';
     const listingTitle = (item.title || 'İlan detayı').trim();
-    const cleanDescription = String(item.description || '').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();
+    const cleanDescription = String(item.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
     const seoDescription = (listingTitle + ' - ' + categoryLabel + ', ' + cityLabel + '. ' + (cleanDescription || 'İlan detaylarını ve iletişim bilgilerini İlan Masası üzerinde inceleyin.')).slice(0, 155);
     const canonicalUrl = window.location.origin + window.location.pathname + '?ilan=' + encodeURIComponent(item.id);
     document.title = listingTitle + ' - ' + categoryLabel + ' ' + cityLabel + ' | İlan Masası';
@@ -820,7 +820,7 @@ async function loadSingleListingPage() {
       let meta = document.querySelector(selector);
       if (!meta) {
         meta = document.createElement('meta');
-        const parts = selector.match(/\\[(name|property)="([^"]+)"\\]/);
+        const parts = selector.match(/\[(name|property)="([^"]+)"\]/);
         if (parts) meta.setAttribute(parts[1], parts[2]);
         document.head.append(meta);
       }
