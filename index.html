@@ -452,6 +452,17 @@ authButton.addEventListener('click', () => {
 });
 googleLogin.addEventListener('click', signIn);
 
+document.querySelectorAll('a[href="#ilanver"]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const postSection = document.getElementById('ilanver');
+    if (!postSection) return;
+    postSection.classList.add('is-open');
+    history.replaceState(null, '', '#ilanver');
+    postSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
 const listingContainer = document.getElementById('listingContainer');
 const listingForm = document.getElementById('listingForm');
 const listingMessage = document.getElementById('listingMessage');
