@@ -91,3 +91,8 @@ drop trigger if exists support_message_touch_conversation on public.support_mess
 create trigger support_message_touch_conversation
 after insert on public.support_messages
 for each row execute function public.touch_support_conversation();
+
+drop policy if exists "Admins delete support conversations" on public.support_conversations;
+create policy "Admins delete support conversations"
+on public.support_conversations for delete to authenticated
+using (public.is_ilan_masasi_admin());
