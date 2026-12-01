@@ -446,6 +446,8 @@ document.getElementById('clearSalaryCompare')?.addEventListener('click',()=>{sal
 const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('_BURAYA') && !SUPABASE_ANON_KEY.includes('_BURAYA');
 
 function showUser(user) {
+  window.masaPlusUser = user || null;
+  window.dispatchEvent(new CustomEvent('masa-plus-auth-change', { detail: { user: user || null, supabase } }));
   currentUserId = user?.id || null;
   if(user&&!notificationPollHandle)notificationPollHandle=setInterval(pollJobNotifications,60000);
   if(!user&&notificationPollHandle){clearInterval(notificationPollHandle);notificationPollHandle=null;}
@@ -475,11 +477,13 @@ function showUser(user) {
 
 if (configured) {
   supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  window.masaPlusSupabase = supabase;
   const { data: { session } } = await supabase.auth.getSession();
   showUser(session?.user || null);
   setTimeout(updateSupportVisibility,800);
   if(session?.user){setTimeout(loadNewFeatures,500);setTimeout(loadAdminPanel,700);}
   supabase.auth.onAuthStateChange((_event, session) => {
+    window.masaPlusSupabase = supabase;
     showUser(session?.user || null);
     setTimeout(updateSupportVisibility,500);
     if(session?.user){setTimeout(loadNewFeatures,500);setTimeout(loadAdminPanel,700);}else{document.getElementById('adminPanel').style.display='none';}
@@ -1424,14 +1428,18 @@ body.virtual-arena>main.wrap:not(#virtualArena),body.virtual-arena>footer{displa
  <div class="va-tabs"><button class="va-tab active" data-view="sports">⚽ Spor Tahminleri</button><button class="va-tab" data-view="casino">🎰 Casino Oyunları</button><button class="va-tab" data-view="account">👤 Cüzdanım</button><button class="va-tab" id="vaOldSite">İlan Masası</button></div>
  <section class="va-view active" id="va-sports"><div class="va-section-head"><div><h2>Sanal maç merkezi</h2><div class="va-muted">Örnek karşılaşmalar ve temsili oranlar · canlı veri değildir</div></div><span class="va-pill">DEMO</span></div><div class="va-grid" id="vaMatches"></div><div class="va-slip"><h3>🎟️ Tahmin kuponun</h3><div id="vaSlipText" class="va-muted">Kupona eklemek için bir oran seç.</div><div class="va-slip-row" style="margin-top:12px"><label class="va-muted">Jeton miktarı<br><input class="va-input" id="vaStake" type="number" min="10" max="5000" step="10" value="100"></label><div><div class="va-muted">Tahmini dönüş</div><strong id="vaPotential" style="font-size:22px;color:var(--va-gold)">—</strong></div><button class="va-btn primary" id="vaPlaceBet">Tahmini onayla</button></div></div></section>
  <section class="va-view" id="va-casino"><div class="va-section-head"><div><h2>Casino mini oyunları</h2><div class="va-muted">Tamamen sanal jetonlarla oynanır</div></div></div><div class="va-games"><button class="va-game" data-game="slots"><span>🎰</span><strong>Slot Makinesi</strong><small>3 makarayı çevir</small></button><button class="va-game" data-game="roulette"><span>🎡</span><strong>Rulet</strong><small>Kırmızı / siyah / yeşil</small></button><button class="va-game" data-game="dice"><span>🎲</span><strong>Zar Düellosu</strong><small>Yüksek sayıyı tahmin et</small></button><button class="va-game" data-game="coin"><span>🪙</span><strong>Yazı Tura</strong><small>Tarafını seç</small></button></div><div class="va-play" id="vaGamePanel"><div class="va-muted">Başlamak için yukarıdan bir oyun seç.</div></div></section>
- <section class="va-view" id="va-account"><div class="va-section-head"><div><h2>Sanal cüzdan</h2><div class="va-muted">Bu tarayıcıda saklanan demo hesap bilgileri</div></div></div><div class="va-profile"><div class="va-stat"><small>Mevcut jeton</small><strong id="vaStatBalance">10.000</strong></div><div class="va-stat"><small>Toplam oyun</small><strong id="vaRounds">0</strong></div><div class="va-stat"><small>Net sonuç</small><strong id="vaNet">0</strong></div></div><div class="va-slip"><h3>Günlük ücretsiz jeton</h3><p class="va-muted">Her gün bir kez 500 sanal jeton alabilirsin.</p><button class="va-btn primary" id="vaDaily">Günlük 500 jeton al</button><div id="vaDailyMsg" class="va-muted" style="margin-top:9px"></div></div><div class="va-slip"><h3>Son hareketler</h3><div class="va-history" id="vaHistory"><div>Henüz hareket yok.</div></div><p class="va-muted">Jetonlar yalnızca bu cihazın tarayıcısında tutulur. Tarayıcı verileri silinirse sıfırlanabilir.</p></div></section>
+ <section class="va-view" id="va-account"><div class="va-section-head"><div><h2>Sanal cüzdan</h2><div class="va-muted">Bu tarayıcıda saklanan demo hesap bilgileri</div></div></div><div class="va-profile"><div class="va-stat"><small>Mevcut jeton</small><strong id="vaStatBalance">10.000</strong></div><div class="va-stat"><small>Toplam oyun</small><strong id="vaRounds">0</strong></div><div class="va-stat"><small>Net sonuç</small><strong id="vaNet">0</strong></div></div><div class="va-slip"><h3>Günlük ücretsiz jeton</h3><p class="va-muted">Her gün bir kez 500 sanal jeton alabilirsin.</p><button class="va-btn primary" id="vaDaily">Günlük 500 jeton al</button><div id="vaDailyMsg" class="va-muted" style="margin-top:9px"></div><div id="vaCloudStatus" class="va-muted" style="margin-top:10px">Cihazda deneme modu. Hesapla giriş yaparsan cüzdanın hesabına bağlanır.</div></div><div class="va-slip"><h3>Son hareketler</h3><div class="va-history" id="vaHistory"><div>Henüz hareket yok.</div></div><p class="va-muted">Jetonlar yalnızca bu cihazın tarayıcısında tutulur. Tarayıcı verileri silinirse sıfırlanabilir.</p></div></section>
 </main>
 <script id="virtual-arena-script">
 (()=>{
 const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('tr-TR'),KEY='masa_plus_virtual_v1',today=()=>new Date().toISOString().slice(0,10);
 let state;try{state=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(!state||typeof state.balance!=='number')state={balance:10000,rounds:0,net:0,lastBonus:'',history:[]};
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(state));renderWallet()};
+const save=()=>{
+ localStorage.setItem(KEY,JSON.stringify(state));renderWallet();
+ const sb=window.masaPlusSupabase,user=window.masaPlusUser;
+ if(sb&&user) sb.rpc('masa_save_virtual_wallet',{p_balance:state.balance,p_rounds:state.rounds,p_net:state.net,p_last_bonus:state.lastBonus||null,p_history:state.history}).then(({error})=>{if(error){const el=$('vaCloudStatus');if(el)el.textContent='Bulut cüzdanı kurulumu gerekli: Supabase SQL dosyasını çalıştır.';}else{const el=$('vaCloudStatus');if(el)el.textContent='Google hesabına bağlı sanal cüzdan eşitlendi.';}});
+};
 const addHistory=(label,delta)=>{state.history.unshift({label:label,delta:delta,at:new Date().toLocaleString('tr-TR')});state.history=state.history.slice(0,12);state.rounds++;state.net+=delta;save()};
 function renderWallet(){$('vaBalance').textContent=fmt(state.balance);$('vaStatBalance').textContent=fmt(state.balance);$('vaRounds').textContent=fmt(state.rounds);$('vaNet').textContent=(state.net>0?'+':'')+fmt(state.net);$('vaHistory').innerHTML=state.history.length?state.history.map(x=>'<div><span>'+x.label+'<br><small class="va-muted">'+x.at+'</small></span><strong style="color:'+(x.delta>=0?'#a8d6a9':'#e99b8d')+'">'+(x.delta>=0?'+':'')+fmt(x.delta)+'</strong></div>').join(''):'<div>Henüz hareket yok.</div>'}
 const matches=[{id:1,league:'ÖRNEK LİG',home:'İstanbul Kartalları',away:'Ankara Yıldızları',odds:[1.85,3.2,2.4]},{id:2,league:'SANAL KUPA',home:'Ege FK',away:'Marmara Spor',odds:[2.1,3.05,2.05]},{id:3,league:'DEMO LİG',home:'Kuzey 1907',away:'Güney Atletik',odds:[1.72,3.6,2.9]}];
@@ -1459,6 +1467,18 @@ if(e.target.dataset.side){const n=stake();if(!n)return;const side=Math.random()<
 document.querySelectorAll('.va-tab[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.va-tab[data-view]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.va-view').forEach(x=>x.classList.toggle('active',x.id==='va-'+b.dataset.view));renderWallet()}));
 $('vaDaily').addEventListener('click',()=>{if(state.lastBonus===today()){$('vaDailyMsg').textContent='Bugünkü jetonunu zaten aldın.';return}state.balance+=500;state.lastBonus=today();addHistory('Günlük ücretsiz jeton',500);$('vaDailyMsg').textContent='500 sanal jeton hesabına eklendi.'});
 $('vaOldSite').addEventListener('click',()=>{document.body.classList.remove('virtual-arena');window.scrollTo(0,0)});
+window.addEventListener('masa-plus-auth-change',async event=>{
+ const user=event.detail&&event.detail.user,sb=event.detail&&event.detail.supabase;
+ const status=$('vaCloudStatus');
+ if(!user||!sb){if(status)status.textContent='Cihazda deneme modu. Hesapla giriş yaparsan cüzdanın hesabına bağlanır.';return;}
+ if(status)status.textContent='Sanal cüzdan yükleniyor...';
+ const {data,error}=await sb.rpc('masa_get_virtual_wallet');
+ if(error){if(status)status.textContent='Bulut cüzdanı için Supabase SQL kurulum dosyasını çalıştırman gerekiyor.';return;}
+ if(data){state={balance:Number(data.balance)||0,rounds:Number(data.rounds)||0,net:Number(data.net)||0,lastBonus:data.last_bonus||'',history:Array.isArray(data.history)?data.history:[]};localStorage.setItem(KEY,JSON.stringify(state));renderWallet();}
+ if(status)status.textContent='Google hesabına bağlı sanal cüzdan aktif. Farklı cihazlarda aynı bakiye görünür.';
+});
+window.masaPlusSyncReady=true;
+if(window.masaPlusUser&&window.masaPlusSupabase)window.dispatchEvent(new CustomEvent('masa-plus-auth-change',{detail:{user:window.masaPlusUser,supabase:window.masaPlusSupabase}}));
 document.body.classList.add('virtual-arena');renderWallet();gamePanel();updateSlip();
 })();
 </script>
