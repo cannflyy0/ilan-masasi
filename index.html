@@ -1381,4 +1381,85 @@ logoutButton.addEventListener('click', async () => {
 });
 </script>
 
+
+<style id="virtual-arena-style">
+:root{--va-bg:#081511;--va-panel:#10231c;--va-line:#294638;--va-gold:#e8b45d;--va-text:#f2f5ef;--va-muted:#a5b8ac}
+body.virtual-arena{background:var(--va-bg);color:var(--va-text)}
+body.virtual-arena>main.wrap:not(#virtualArena),body.virtual-arena>footer{display:none!important}
+#virtualArena{display:block!important;width:min(1180px,94%);margin:0 auto;padding:28px 0 70px;color:var(--va-text)}
+#virtualArena *{box-sizing:border-box}
+.va-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.va-brand{font-size:23px;font-weight:950;letter-spacing:-.7px}.va-brand span{color:var(--va-gold)}
+.va-wallet{background:linear-gradient(120deg,#1d3a2c,#10251d);border:1px solid #45634e;border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center}
+.va-wallet small{display:block;color:var(--va-muted);font-size:10px;font-weight:800;letter-spacing:1px}.va-wallet strong{font-size:21px;color:var(--va-gold)}
+.va-hero{border:1px solid var(--va-line);border-radius:22px;padding:30px;background:radial-gradient(circle at 85% 15%,#28513a 0,transparent 38%),linear-gradient(120deg,#132e22,#0b1c15);margin-bottom:20px}
+.va-kicker{font-size:10px;letter-spacing:2px;color:var(--va-gold);font-weight:900}.va-hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:10px 0}.va-hero p{color:#c0d0c5;max-width:650px;line-height:1.6;margin:0}
+.va-notice{margin-top:18px;padding:11px 13px;border-radius:10px;background:#ffffff0c;border:1px solid #ffffff20;color:#d4e0d7;font-size:12px}
+.va-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.va-tab,.va-btn{border:1px solid var(--va-line);border-radius:10px;background:var(--va-panel);color:var(--va-text);padding:11px 15px;font-weight:850;cursor:pointer}
+.va-tab.active,.va-btn.primary{background:var(--va-gold);border-color:var(--va-gold);color:#1a2118}
+.va-view{display:none}.va-view.active{display:block}
+.va-section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:22px 0 13px}.va-section-head h2{font-size:22px;margin:0}.va-muted{color:var(--va-muted);font-size:12px}
+.va-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.va-card{background:linear-gradient(155deg,#142a20,#0f2019);border:1px solid var(--va-line);border-radius:15px;padding:17px;min-width:0}
+.va-card h3{font-size:16px;margin:0 0 8px}.va-match{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #294638}
+.va-teams{font-weight:800;font-size:13px}.va-time{font-size:10px;color:var(--va-muted);margin-top:4px}
+.va-odds{display:flex;gap:6px}.va-odd{min-width:48px;border:1px solid #3b5947;border-radius:8px;padding:8px 9px;text-align:center;background:#1a3427;color:#f3d49a;font-weight:900;cursor:pointer}.va-odd.selected{background:var(--va-gold);color:#1b2119;border-color:var(--va-gold)}
+.va-slip,.va-play{margin-top:16px;background:#10231c;border:1px solid var(--va-line);border-radius:15px;padding:17px}
+.va-slip-row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.va-input{background:#091811;border:1px solid #365443;color:white;border-radius:9px;padding:11px;width:130px;max-width:100%}
+.va-games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.va-game{min-height:145px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#1a3929,#102019);border:1px solid #31533f;border-radius:16px;padding:17px;color:white;cursor:pointer}
+.va-game:hover{border-color:var(--va-gold);transform:translateY(-2px)}.va-game span{font-size:28px}.va-game strong{font-size:16px}.va-game small{color:var(--va-muted)}
+.va-big{font-size:clamp(34px,7vw,56px);font-weight:950;color:var(--va-gold);text-align:center;padding:18px}
+.va-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.va-history{margin-top:15px;display:grid;gap:8px}.va-history div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--va-line);padding:8px 0;font-size:12px}
+.va-pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#244432;color:#cde3d2}
+.va-profile{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.va-stat{padding:18px;background:#10231c;border:1px solid var(--va-line);border-radius:13px}.va-stat small{display:block;color:var(--va-muted)}.va-stat strong{font-size:23px;color:var(--va-gold)}
+@media(max-width:760px){.va-grid{grid-template-columns:1fr}.va-games{grid-template-columns:repeat(2,minmax(0,1fr))}.va-hero{padding:23px 18px}.va-profile{grid-template-columns:1fr}.va-match{align-items:flex-start;flex-direction:column}.va-odds{width:100%}.va-odd{flex:1}}
+</style>
+<main id="virtualArena">
+ <div class="va-top"><div class="va-brand">MASA<span>+</span> <span style="color:#fff;font-size:12px;letter-spacing:1px">VIRTUAL ARENA</span></div><div class="va-wallet"><div><small>SANAL BAKİYE</small><strong id="vaBalance">10.000</strong></div><span class="va-pill">JETON</span></div></div>
+ <section class="va-hero"><div class="va-kicker">MASA+ OYUN EVRENİ</div><h1>Oyunun heyecanı,<br><span style="color:var(--va-gold)">sanal jetonlarla.</span></h1><p>Spor tahminlerini dene, casino tarzı mini oyunlarda şansını test et ve sanal bakiyeni yönet. Gerçek para yok; yalnızca eğlence ve deneme amaçlı jetonlar.</p><div class="va-notice">18 yaş ve üzeri kullanıcılar için tasarlanmış sanal eğlence alanı. Jetonlar satın alınamaz, devredilemez ve nakde çevrilemez.</div></section>
+ <div class="va-tabs"><button class="va-tab active" data-view="sports">⚽ Spor Tahminleri</button><button class="va-tab" data-view="casino">🎰 Casino Oyunları</button><button class="va-tab" data-view="account">👤 Cüzdanım</button><button class="va-tab" id="vaOldSite">İlan Masası</button></div>
+ <section class="va-view active" id="va-sports"><div class="va-section-head"><div><h2>Sanal maç merkezi</h2><div class="va-muted">Örnek karşılaşmalar ve temsili oranlar · canlı veri değildir</div></div><span class="va-pill">DEMO</span></div><div class="va-grid" id="vaMatches"></div><div class="va-slip"><h3>🎟️ Tahmin kuponun</h3><div id="vaSlipText" class="va-muted">Kupona eklemek için bir oran seç.</div><div class="va-slip-row" style="margin-top:12px"><label class="va-muted">Jeton miktarı<br><input class="va-input" id="vaStake" type="number" min="10" max="5000" step="10" value="100"></label><div><div class="va-muted">Tahmini dönüş</div><strong id="vaPotential" style="font-size:22px;color:var(--va-gold)">—</strong></div><button class="va-btn primary" id="vaPlaceBet">Tahmini onayla</button></div></div></section>
+ <section class="va-view" id="va-casino"><div class="va-section-head"><div><h2>Casino mini oyunları</h2><div class="va-muted">Tamamen sanal jetonlarla oynanır</div></div></div><div class="va-games"><button class="va-game" data-game="slots"><span>🎰</span><strong>Slot Makinesi</strong><small>3 makarayı çevir</small></button><button class="va-game" data-game="roulette"><span>🎡</span><strong>Rulet</strong><small>Kırmızı / siyah / yeşil</small></button><button class="va-game" data-game="dice"><span>🎲</span><strong>Zar Düellosu</strong><small>Yüksek sayıyı tahmin et</small></button><button class="va-game" data-game="coin"><span>🪙</span><strong>Yazı Tura</strong><small>Tarafını seç</small></button></div><div class="va-play" id="vaGamePanel"><div class="va-muted">Başlamak için yukarıdan bir oyun seç.</div></div></section>
+ <section class="va-view" id="va-account"><div class="va-section-head"><div><h2>Sanal cüzdan</h2><div class="va-muted">Bu tarayıcıda saklanan demo hesap bilgileri</div></div></div><div class="va-profile"><div class="va-stat"><small>Mevcut jeton</small><strong id="vaStatBalance">10.000</strong></div><div class="va-stat"><small>Toplam oyun</small><strong id="vaRounds">0</strong></div><div class="va-stat"><small>Net sonuç</small><strong id="vaNet">0</strong></div></div><div class="va-slip"><h3>Günlük ücretsiz jeton</h3><p class="va-muted">Her gün bir kez 500 sanal jeton alabilirsin.</p><button class="va-btn primary" id="vaDaily">Günlük 500 jeton al</button><div id="vaDailyMsg" class="va-muted" style="margin-top:9px"></div></div><div class="va-slip"><h3>Son hareketler</h3><div class="va-history" id="vaHistory"><div>Henüz hareket yok.</div></div><p class="va-muted">Jetonlar yalnızca bu cihazın tarayıcısında tutulur. Tarayıcı verileri silinirse sıfırlanabilir.</p></div></section>
+</main>
+<script id="virtual-arena-script">
+(()=>{
+const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('tr-TR'),KEY='masa_plus_virtual_v1',today=()=>new Date().toISOString().slice(0,10);
+let state;try{state=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!state||typeof state.balance!=='number')state={balance:10000,rounds:0,net:0,lastBonus:'',history:[]};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(state));renderWallet()};
+const addHistory=(label,delta)=>{state.history.unshift({label:label,delta:delta,at:new Date().toLocaleString('tr-TR')});state.history=state.history.slice(0,12);state.rounds++;state.net+=delta;save()};
+function renderWallet(){$('vaBalance').textContent=fmt(state.balance);$('vaStatBalance').textContent=fmt(state.balance);$('vaRounds').textContent=fmt(state.rounds);$('vaNet').textContent=(state.net>0?'+':'')+fmt(state.net);$('vaHistory').innerHTML=state.history.length?state.history.map(x=>'<div><span>'+x.label+'<br><small class="va-muted">'+x.at+'</small></span><strong style="color:'+(x.delta>=0?'#a8d6a9':'#e99b8d')+'">'+(x.delta>=0?'+':'')+fmt(x.delta)+'</strong></div>').join(''):'<div>Henüz hareket yok.</div>'}
+const matches=[{id:1,league:'ÖRNEK LİG',home:'İstanbul Kartalları',away:'Ankara Yıldızları',odds:[1.85,3.2,2.4]},{id:2,league:'SANAL KUPA',home:'Ege FK',away:'Marmara Spor',odds:[2.1,3.05,2.05]},{id:3,league:'DEMO LİG',home:'Kuzey 1907',away:'Güney Atletik',odds:[1.72,3.6,2.9]}];
+let selected=null;
+$('vaMatches').innerHTML=matches.map(m=>'<article class="va-card"><div class="va-muted">'+m.league+' · DEMO</div><div class="va-match"><div><div class="va-teams">'+m.home+' - '+m.away+'</div><div class="va-time">Temsili karşılaşma</div></div><div class="va-odds">'+m.odds.map((o,i)=>'<button class="va-odd" data-match="'+m.id+'" data-outcome="'+i+'">'+['1','X','2'][i]+'<br>'+o.toFixed(2)+'</button>').join('')+'</div></div></article>').join('');
+function updateSlip(){if(!selected){$('vaSlipText').textContent='Kupona eklemek için bir oran seç.';$('vaPotential').textContent='—';return}const m=matches.find(x=>x.id===selected.id),stake=Math.max(0,Number($('vaStake').value)||0);$('vaSlipText').textContent=m.home+' - '+m.away+' · '+['Ev sahibi','Beraberlik','Deplasman'][selected.outcome]+' · '+m.odds[selected.outcome].toFixed(2);$('vaPotential').textContent=fmt(stake*m.odds[selected.outcome])+' jeton'}
+$('vaMatches').addEventListener('click',e=>{const b=e.target.closest('[data-match]');if(!b)return;selected={id:Number(b.dataset.match),outcome:Number(b.dataset.outcome)};document.querySelectorAll('.va-odd').forEach(x=>x.classList.toggle('selected',x===b));updateSlip()});
+$('vaStake').addEventListener('input',updateSlip);
+$('vaPlaceBet').addEventListener('click',()=>{if(!selected)return alert('Önce bir tahmin seç.');const stake=Math.floor(Number($('vaStake').value));if(!Number.isFinite(stake)||stake<10||stake>5000)return alert('10 ile 5.000 jeton arasında miktar gir.');if(stake>state.balance)return alert('Yeterli sanal jetonun yok.');const m=matches.find(x=>x.id===selected.id),odd=m.odds[selected.outcome];state.balance-=stake;const won=Math.random()<({1:.38,2:.29,0:.33}[selected.outcome]);const delta=won?Math.floor(stake*odd):0;if(won)state.balance+=delta;addHistory('Sanal tahmin: '+m.home+' - '+m.away,won?delta-stake:-stake);selected=null;document.querySelectorAll('.va-odd').forEach(x=>x.classList.remove('selected'));updateSlip();alert(won?'Tebrikler! '+fmt(delta)+' jeton kazandın.':'Bu kez olmadı. Tahmin tutmadı.')});
+const panel=$('vaGamePanel');let game='slots';
+function gamePanel(){const common='<label class="va-muted">Bahis miktarı<br><input class="va-input" id="vaGameStake" type="number" min="10" max="5000" value="100"></label>';
+if(game==='slots')panel.innerHTML='<h3>🎰 Slot Makinesi</h3><div class="va-big" id="vaResult">🍒　⭐　🍋</div>'+common+'<div class="va-actions"><button class="va-btn primary" id="vaSpin">Makaraları çevir</button></div><p class="va-muted">Üç aynı sembol: 5 kat · İki aynı: 1,5 kat</p>';
+if(game==='roulette')panel.innerHTML='<h3>🎡 Rulet</h3><div class="va-big" id="vaResult">?</div>'+common+'<div class="va-actions"><button class="va-btn" data-color="red">🔴 Kırmızı · 2x</button><button class="va-btn" data-color="black">⚫ Siyah · 2x</button><button class="va-btn" data-color="green">🟢 Yeşil · 14x</button></div>';
+if(game==='dice')panel.innerHTML='<h3>🎲 Zar Düellosu</h3><div class="va-big" id="vaResult">⚄</div>'+common+'<div class="va-actions"><button class="va-btn primary" id="vaRoll">4, 5 veya 6 gelir</button></div><p class="va-muted">Doğru tahmin 2 kat kazandırır.</p>';
+if(game==='coin')panel.innerHTML='<h3>🪙 Yazı Tura</h3><div class="va-big" id="vaResult">🪙</div>'+common+'<div class="va-actions"><button class="va-btn" data-side="Yazı">Yazı</button><button class="va-btn" data-side="Tura">Tura</button></div><p class="va-muted">Doğru tahmin 2 kat kazandırır.</p>'}
+function stake(){const n=Math.floor(Number($('vaGameStake')&&$('vaGameStake').value));if(!Number.isFinite(n)||n<10||n>5000){alert('10 ile 5.000 jeton arasında miktar gir.');return 0}if(n>state.balance){alert('Yeterli sanal jetonun yok.');return 0}state.balance-=n;return n}
+function settle(n,label,mult){const gain=mult?Math.floor(n*mult):0;state.balance+=gain;addHistory(label,gain-n);return gain}
+document.querySelectorAll('.va-game').forEach(b=>b.addEventListener('click',()=>{game=b.dataset.game;gamePanel()}));
+panel.addEventListener('click',e=>{
+if(e.target.id==='vaSpin'){const n=stake();if(!n)return;const syms=['🍒','⭐','🍋','💎','🔔'],a=Array.from({length:3},()=>syms[Math.floor(Math.random()*syms.length)]);$('vaResult').textContent=a.join('　');const same=a[0]===a[1]&&a[1]===a[2],pair=new Set(a).size===2,gain=settle(n,'Slot makinesi',same?5:pair?1.5:0);$('vaResult').textContent=a.join('　')+(gain?' · +'+fmt(gain):' · Kaybettin')}
+if(e.target.dataset.color){const n=stake();if(!n)return;const r=Math.floor(Math.random()*14),color=r===0?'green':r%2?'red':'black';$('vaResult').textContent=r===0?'0':String(r);const gain=settle(n,'Rulet: '+e.target.dataset.color,color===e.target.dataset.color?(color==='green'?14:2):0);$('vaResult').textContent+=(gain?' · +'+fmt(gain):' · Kaybettin')}
+if(e.target.id==='vaRoll'){const n=stake();if(!n)return;const d=1+Math.floor(Math.random()*6);$('vaResult').textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][d-1]+' · '+d;const gain=settle(n,'Zar düellosu',d>=4?2:0);$('vaResult').textContent+=' '+(gain?'· +'+fmt(gain):'· Kaybettin')}
+if(e.target.dataset.side){const n=stake();if(!n)return;const side=Math.random()<.5?'Yazı':'Tura';$('vaResult').textContent=side==='Yazı'?'🪙 Yazı':'🪙 Tura';const gain=settle(n,'Yazı tura: '+e.target.dataset.side,side===e.target.dataset.side?2:0);$('vaResult').textContent+=' '+(gain?'· +'+fmt(gain):'· Kaybettin')}
+});
+document.querySelectorAll('.va-tab[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.va-tab[data-view]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.va-view').forEach(x=>x.classList.toggle('active',x.id==='va-'+b.dataset.view));renderWallet()}));
+$('vaDaily').addEventListener('click',()=>{if(state.lastBonus===today()){$('vaDailyMsg').textContent='Bugünkü jetonunu zaten aldın.';return}state.balance+=500;state.lastBonus=today();addHistory('Günlük ücretsiz jeton',500);$('vaDailyMsg').textContent='500 sanal jeton hesabına eklendi.'});
+$('vaOldSite').addEventListener('click',()=>{document.body.classList.remove('virtual-arena');window.scrollTo(0,0)});
+document.body.classList.add('virtual-arena');renderWallet();gamePanel();updateSlip();
+})();
+</script>
 </body></html>
