@@ -1423,7 +1423,7 @@ body.virtual-arena>main.wrap:not(#virtualArena),body.virtual-arena>footer{displa
 @media(max-width:760px){.va-grid{grid-template-columns:1fr}.va-games{grid-template-columns:repeat(2,minmax(0,1fr))}.va-hero{padding:23px 18px}.va-profile{grid-template-columns:1fr}.va-match{align-items:flex-start;flex-direction:column}.va-odds{width:100%}.va-odd{flex:1}}
 </style>
 <main id="virtualArena">
- <div class="va-top"><div class="va-brand">MASA<span>+</span> <span style="color:#fff;font-size:12px;letter-spacing:1px">VIRTUAL ARENA</span></div><div class="va-wallet"><div><small>SANAL BAKİYE</small><strong id="vaBalance">10.000</strong></div><span class="va-pill">JETON</span></div></div>
+ <div class="va-top"><div class="va-brand">MASA<span>+</span> <span style="color:#fff;font-size:12px;letter-spacing:1px">VIRTUAL ARENA</span></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="va-btn" id="vaLogin">Giriş yap</button><div class="va-wallet"><div><small>SANAL BAKİYE</small><strong id="vaBalance">10.000</strong></div><span class="va-pill">JETON</span></div></div>
  <section class="va-hero"><div class="va-kicker">MASA+ OYUN EVRENİ</div><h1>Oyunun heyecanı,<br><span style="color:var(--va-gold)">sanal jetonlarla.</span></h1><p>Spor tahminlerini dene, casino tarzı mini oyunlarda şansını test et ve sanal bakiyeni yönet. Gerçek para yok; yalnızca eğlence ve deneme amaçlı jetonlar.</p><div class="va-notice">18 yaş ve üzeri kullanıcılar için tasarlanmış sanal eğlence alanı. Jetonlar satın alınamaz, devredilemez ve nakde çevrilemez.</div></section>
  <div class="va-tabs"><button class="va-tab active" data-view="sports">⚽ Spor Tahminleri</button><button class="va-tab" data-view="casino">🎰 Casino Oyunları</button><button class="va-tab" data-view="account">👤 Cüzdanım</button><button class="va-tab" id="vaOldSite">İlan Masası</button></div>
  <section class="va-view active" id="va-sports"><div class="va-section-head"><div><h2>Sanal maç merkezi</h2><div class="va-muted">Örnek karşılaşmalar ve temsili oranlar · canlı veri değildir</div></div><span class="va-pill">DEMO</span></div><div class="va-grid" id="vaMatches"></div><div class="va-slip"><h3>🎟️ Tahmin kuponun</h3><div id="vaSlipText" class="va-muted">Kupona eklemek için bir oran seç.</div><div class="va-slip-row" style="margin-top:12px"><label class="va-muted">Jeton miktarı<br><input class="va-input" id="vaStake" type="number" min="10" max="5000" step="10" value="100"></label><div><div class="va-muted">Tahmini dönüş</div><strong id="vaPotential" style="font-size:22px;color:var(--va-gold)">—</strong></div><button class="va-btn primary" id="vaPlaceBet">Tahmini onayla</button></div></div></section>
@@ -1468,6 +1468,7 @@ document.querySelectorAll('.va-tab[data-view]').forEach(b=>b.addEventListener('c
 $('vaDaily').addEventListener('click',()=>{if(state.lastBonus===today()){$('vaDailyMsg').textContent='Bugünkü jetonunu zaten aldın.';return}state.balance+=500;state.lastBonus=today();addHistory('Günlük ücretsiz jeton',500);$('vaDailyMsg').textContent='500 sanal jeton hesabına eklendi.'});
 $('vaOldSite').addEventListener('click',()=>{document.body.classList.remove('virtual-arena');window.scrollTo(0,0)});
 window.addEventListener('masa-plus-auth-change',async event=>{
+ const loginButton=$('vaLogin');if(loginButton)loginButton.textContent=event.detail&&event.detail.user?'Hesabım':'Giriş yap';
  const user=event.detail&&event.detail.user,sb=event.detail&&event.detail.supabase;
  const status=$('vaCloudStatus');
  if(!user||!sb){if(status)status.textContent='Cihazda deneme modu. Hesapla giriş yaparsan cüzdanın hesabına bağlanır.';return;}
@@ -1477,6 +1478,7 @@ window.addEventListener('masa-plus-auth-change',async event=>{
  if(data){state={balance:Number(data.balance)||0,rounds:Number(data.rounds)||0,net:Number(data.net)||0,lastBonus:data.last_bonus||'',history:Array.isArray(data.history)?data.history:[]};localStorage.setItem(KEY,JSON.stringify(state));renderWallet();}
  if(status)status.textContent='Google hesabına bağlı sanal cüzdan aktif. Farklı cihazlarda aynı bakiye görünür.';
 });
+$('vaLogin').addEventListener('click',()=>{const b=document.getElementById('authButton');if(b)b.click()});
 window.masaPlusSyncReady=true;
 if(window.masaPlusUser&&window.masaPlusSupabase)window.dispatchEvent(new CustomEvent('masa-plus-auth-change',{detail:{user:window.masaPlusUser,supabase:window.masaPlusSupabase}}));
 document.body.classList.add('virtual-arena');renderWallet();gamePanel();updateSlip();
