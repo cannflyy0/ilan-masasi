@@ -1476,7 +1476,7 @@ panel.addEventListener('click',e=>{
   grid=grid.slice(0,30);steps++;msg.textContent=count+' '+winner+' eşleşti · x'+mult+' çarpan · +'+fmt(payout)+' jeton';draw();
  }
  const bonus=Math.random()<.08?Math.floor(n*1.5):0;total+=bonus;
- state.balance-=n;state.balance+=total;
+ state.balance+=total;
  addHistory('Slot: '+casinoGames[Number(game.slice(5))][1],total-n);
  msg.textContent=steps?steps+' patlama · toplam '+fmt(total)+' jeton':(bonus?'BONUS! +'+fmt(bonus)+' jeton':'Bu tur eşleşme yok. Tekrar dene.');
 });
