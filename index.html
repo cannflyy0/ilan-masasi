@@ -1395,12 +1395,12 @@ logoutButton.addEventListener('click', async () => {
  const cats=[['🏠','Emlak'],['🚗','Vasıta'],['📱','Elektronik'],['🛋️','Ev ve Yaşam'],['👕','Giyim ve Aksesuar'],['🔧','Yedek Parça ve Aksesuar'],['📦','Diğer Ürünler']];
  function marketize(){
   document.querySelectorAll('header nav a, header nav button').forEach(el=>{if(/İş ilanları|İş bul|İş ara/i.test(el.textContent))el.classList.add('marketplace-hidden')});
-  const hero=document.querySelector('.hero h1'); if(hero)hero.textContent='Aradığın ürün burada, satmak istediğin ürün de burada.';
-  const hp=document.querySelector('.hero p'); if(hp)hp.textContent='Emlak, araç, elektronik ve binlerce ikinci el ürün ilanını keşfet.';
+  const hero=document.querySelector('.hero h1'); if(hero && hero.textContent!=='Aradığın ürün burada, satmak istediğin ürün de burada.')hero.textContent='Aradığın ürün burada, satmak istediğin ürün de burada.';
+  const hp=document.querySelector('.hero p'); if(hp && hp.textContent!=='Emlak, araç, elektronik ve binlerce ikinci el ürün ilanını keşfet.')hp.textContent='Emlak, araç, elektronik ve binlerce ikinci el ürün ilanını keşfet.';
   const cat=document.getElementById('listingCategory');
-  if(cat){cat.innerHTML='<option value="">Kategori seç</option>'+cats.map(x=>'<option value="'+x[1]+'">'+x[1]+'</option>').join('');}
+  if(cat && cat.dataset.marketplaceReady !== '1'){cat.innerHTML='<option value="">Kategori seç</option>'+cats.map(x=>'<option value="'+x[1]+'">'+x[1]+'</option>').join('');cat.dataset.marketplaceReady='1';}
   const filter=document.getElementById('filterCategory');
-  if(filter){const val=filter.value;filter.innerHTML='<option value="">Tüm kategoriler</option>'+cats.map(x=>'<option value="'+x[1]+'">'+x[1]+'</option>').join('');filter.value=val;}
+  if(filter && filter.dataset.marketplaceReady !== '1'){const val=filter.value;filter.innerHTML='<option value="">Tüm kategoriler</option>'+cats.map(x=>'<option value="'+x[1]+'">'+x[1]+'</option>').join('');filter.value=val;filter.dataset.marketplaceReady='1';}
   const hideIds=['listingWorkType','listingExperience','listingSalaryMax','listingSalaryPeriod','listingUrgent','filterWorkType','filterExperience','filterUrgent','filterSalaryMax'];
   hideIds.forEach(id=>{const el=document.getElementById(id);if(el){const lab=el.closest('label');if(lab)lab.classList.add('marketplace-hidden');}});
   const min=document.getElementById('listingSalaryMin');if(min){const lab=min.closest('label');if(lab){lab.firstChild.textContent='Fiyat (TL)';min.placeholder='Örn. 250000';}}
@@ -1408,8 +1408,8 @@ logoutButton.addEventListener('click', async () => {
   const urgentLabel=document.querySelector('label:has(#listingUrgent)');if(urgentLabel)urgentLabel.classList.add('marketplace-hidden');
   const jobs=document.querySelectorAll('.jobs .job, #listingContainer .job');
   jobs.forEach(card=>{card.querySelectorAll('.job-profile-button').forEach(b=>{if(/maaşı karşılaştır/i.test(b.textContent))b.classList.add('marketplace-hidden')});});
-  const h=document.querySelector('#ilanlar .head h2');if(h)h.textContent='Son yayınlanan satılık ilanlar';
-  const p=document.querySelector('#ilanlar .head p');if(p)p.textContent='İhtiyacına uygun ilanı bul veya kendi ürününü satışa çıkar.';
+  const h=document.querySelector('#ilanlar .head h2');if(h && h.textContent!=='Son yayınlanan satılık ilanlar')h.textContent='Son yayınlanan satılık ilanlar';
+  const p=document.querySelector('#ilanlar .head p');if(p && p.textContent!=='İhtiyacına uygun ilanı bul veya kendi ürününü satışa çıkar.')p.textContent='İhtiyacına uygun ilanı bul veya kendi ürününü satışa çıkar.';
   const submit=document.getElementById('submitListing');if(submit&&submit.textContent!=='Değişiklikleri kaydet')submit.textContent='Satış ilanını yayınla';
   const title=document.getElementById('listingTitle');if(title)title.placeholder='Örn. 2020 model otomatik araç';
   const desc=document.getElementById('listingDescription');if(desc)desc.placeholder='Ürünün durumu, özellikleri ve satış detaylarını yaz...';
