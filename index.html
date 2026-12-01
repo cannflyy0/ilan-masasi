@@ -4,15 +4,15 @@
     <meta name="google-site-verification" content="oZ4a_pow3pFvuN93R2VEzdDPG_NTmGqKKa2KDA1li04" />
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123b35">
-<title>İlan Masası | İş ve Yerel İlanlar</title>
+<title>İlan Masası | Alım Satım Platformu</title>
 <meta name="application-name" content="İlan Masası">
 <meta property="og:site_name" content="İlan Masası">
-<meta name="description" content="İş ilanları, eleman arayanlar ve yerel hizmet fırsatları. İlan Masası ile aradığın işi veya çalışanı kolayca bul.">
+<meta name="description" content="İlan Masası'nda satılık ve kiralık emlak, araç, elektronik, ev eşyası ve ikinci el ürün ilanlarını keşfet.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://cannflyy0.github.io/ilan-masasi/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="İlan Masası | İş ve Yerel İlanlar">
-<meta property="og:description" content="İş ilanları, eleman arayanlar ve yerel hizmet fırsatları.">
+<meta property="og:title" content="İlan Masası | Alım Satım Platformu">
+<meta property="og:description" content="Satılık ve kiralık ilanlar, araçlar, emlak ve ikinci el ürünler.">
 <meta property="og:url" content="https://cannflyy0.github.io/ilan-masasi/">
 <style>
 :root{--g:#123b35;--g2:#20594d;--bg:#f5f4ee;--ink:#202925;--muted:#68736e;--line:#e5e8e2;--orange:#edaa65}
@@ -318,8 +318,8 @@ body{padding-bottom:90px!important}
     <p id="messageStatus" class="profile-note" role="status"></p>
   </div>
 </div></div></section>
-<section class="safety-notice" aria-label="Güvenli ilan kullanımı"><div class="safety-icon">🛡️</div><div><strong>Güvenli alışveriş ve iş başvurusu</strong><p>İş bulmak veya ilan vermek için önceden para, kapora ya da doğrulama kodu göndermeyin. Kimlik, kart ve banka bilgilerinizi paylaşmayın. İşletmeyi ve iş adresini kendiniz doğrulayın; şüpheli ilanları 🚩 Şikâyet et butonuyla bize bildirin.</p></div></section><section id="ilanver" class="create-listing-section" style="margin-top:38px"><div class="callout listing-builder"><div class="listing-builder-hero"><span class="application-kicker">İLAN MASASI / YAYINLAMA</span><h3>Yeni ilan oluştur</h3><p>İhtiyacını anlat, doğru kişiler ilanını görsün. İlan vermek ücretsiz.</p></div><div class="listing-builder-content"><form class="listing-form" id="listingForm">
-<label>Kategori<select id="listingCategory" required><option value="">Kategori seç</option><option>İş İlanı</option><option>İş Arıyorum</option><option>Günlük İş</option><option>Usta ve Hizmet</option></select></label>
+<section class="safety-notice" aria-label="Güvenli ilan kullanımı"><div class="safety-icon">🛡️</div><div><strong>Güvenli alışveriş ve iş başvurusu</strong><p>İş bulmak veya ilan vermek için önceden para, kapora ya da doğrulama kodu göndermeyin. Kimlik, kart ve banka bilgilerinizi paylaşmayın. İşletmeyi ve iş adresini kendiniz doğrulayın; şüpheli ilanları 🚩 Şikâyet et butonuyla bize bildirin.</p></div></section><section id="ilanver" class="create-listing-section" style="margin-top:38px"><div class="callout listing-builder"><div class="listing-builder-hero"><span class="application-kicker">İLAN MASASI / YAYINLAMA</span><h3>Yeni ilan oluştur</h3><p>Satmak veya kiralamak istediğin ürünü kolayca ilan ver. İlan vermek ücretsiz.</p></div><div class="listing-builder-content"><form class="listing-form" id="listingForm">
+<label>Kategori<select id="listingCategory" required><option value="">Kategori seç</option><option value="Emlak">Emlak</option><option value="Vasıta">Vasıta</option><option value="Elektronik">Elektronik</option><option value="Ev ve Yaşam">Ev ve Yaşam</option><option value="Giyim ve Aksesuar">Giyim ve Aksesuar</option><option value="Yedek Parça ve Aksesuar">Yedek Parça ve Aksesuar</option><option value="Diğer Ürünler">Diğer Ürünler</option></select></label>
 <label>Şehir<input id="listingCity" placeholder="Örn. Balıkesir" required maxlength="60"></label>
 <label class="wide">İlan başlığı<input id="listingTitle" placeholder="Örn. Deneyimli garson aranıyor" required maxlength="100"></label>
 <label class="wide">Açıklama<textarea id="listingDescription" placeholder="İlanın detaylarını yaz..." required maxlength="2000"></textarea></label>
@@ -333,9 +333,9 @@ body{padding-bottom:90px!important}
 <label>İlan süresi<select id="listingExpiry"><option value="30">30 gün</option><option value="7">7 gün</option><option value="15">15 gün</option><option value="60">60 gün</option></select></label>
 <label class="wide" style="display:flex;align-items:center;gap:9px"><input id="listingUrgent" type="checkbox" style="width:auto"> 🔥 Acil personel arıyorum</label>
 <div class="wide"><button class="post" type="submit" id="submitListing">İlanı yayınla</button><button class="outline" type="button" id="cancelEdit" style="display:none">Düzenlemeyi iptal et</button><p id="listingMessage" role="status" style="font-size:13px;margin-top:10px"></p></div>
-</form></div></div></section><section id="ilanlar"><div class="head"><h2 id="listingHeading">Yayınlanan ilanlar</h2><p id="listingSubheading">Üyelerin paylaştığı güncel iş ve hizmet ilanları.</p></div><div id="listingFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px"><button class="outline" id="allListingsButton" type="button">Tüm ilanlar</button><button class="outline" id="myListingsButton" type="button" style="display:none">İlanlarım</button></div>
+</form></div></div></section><section id="ilanlar"><div class="head"><h2 id="listingHeading">Satılık ve kiralık ilanlar</h2><p id="listingSubheading">Üyelerin paylaştığı güncel satılık ve kiralık ilanlar.</p></div><div id="listingFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px"><button class="outline" id="allListingsButton" type="button">Tüm ilanlar</button><button class="outline" id="myListingsButton" type="button" style="display:none">İlanlarım</button></div>
 <div class="advanced-filters" id="advancedFilters" aria-label="Gelişmiş ilan filtreleri">
-<label>İlan türü<select id="filterCategory"><option value="">Tüm kategoriler</option><option>İş İlanı</option><option>İş Arıyorum</option><option>Günlük İş</option><option>Usta ve Hizmet</option></select></label>
+<label>Kategori<select id="filterCategory"><option value="">Tüm kategoriler</option><option>İş İlanı</option><option>İş Arıyorum</option><option>Günlük İş</option><option>Usta ve Hizmet</option></select></label>
 <label>Çalışma şekli<select id="filterWorkType"><option value="">Tümü</option><option value="full_time">Tam zamanlı</option><option value="part_time">Yarı zamanlı</option><option value="daily">Günlük</option><option value="hourly">Saatlik</option><option value="remote">Uzaktan</option><option value="contract">Dönemsel / Proje</option></select></label>
 <label>En az maaş (TL)<input id="filterSalaryMin" type="number" min="0" placeholder="Alt sınır"></label>
 <label>En çok maaş (TL)<input id="filterSalaryMax" type="number" min="0" placeholder="Üst sınır"></label>
@@ -688,7 +688,7 @@ async function renderAdminTab(tab){
   const pending=(payments.data||[]).filter(x=>x.status==='pending'||x.status==='awaiting_iban');
   const money=rows=>rows.reduce((sum,x)=>sum+(Number(x.amount_try)||0),0);
   addStat('TOPLAM ÜYE',profiles.count??'—','Profil kayıtları');
-  addStat('TOPLAM İLAN',listings.count??'—','Yayınlanan ilanlar');
+  addStat('TOPLAM İLAN',listings.count??'—','Satılık ve kiralık ilanlar');
   addStat('TOPLAM BAŞVURU',applications.count??'—','İş başvuruları');
   addStat('TOPLAM GÖRÜNTÜLENME',views.count??'—','İlan görüntülenmeleri');
   addStat('ONAYLANAN ÖDEME',payments.error?'—':money(approved).toLocaleString('tr-TR')+' TL','Yönetici tarafından onaylanan');
@@ -937,8 +937,8 @@ async function submitListingReport(item){
 }
 function renderListings(rows) {
   listingContainer.replaceChildren();
-  listingHeading.textContent = listingView === 'mine' ? 'İlanlarım' : 'Yayınlanan ilanlar';
-  listingSubheading.textContent = listingView === 'mine' ? 'Yayınladığın ilanları buradan yönetebilirsin.' : 'Üyelerin paylaştığı güncel iş ve hizmet ilanları.';
+  listingHeading.textContent = listingView === 'mine' ? 'İlanlarım' : 'Satılık ve kiralık ilanlar';
+  listingSubheading.textContent = listingView === 'mine' ? 'Yayınladığın ilanları buradan yönetebilirsin.' : 'Üyelerin paylaştığı güncel satılık ve kiralık ilanlar.';
   if (!rows || rows.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty';
@@ -1380,5 +1380,45 @@ logoutButton.addEventListener('click', async () => {
   if (error) authError.textContent = error.message;
 });
 </script>
+
+<style id="marketplace-overrides">
+/* İlan Masası: alım satım sürümü */
+.marketplace-hidden{display:none!important}
+.marketplace-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.marketplace-categories a{display:block;background:#fff;border:1px solid #dce7df;border-radius:14px;padding:18px 12px;text-align:center;font-weight:800;color:#183b32;box-shadow:0 4px 14px #173b2d08}
+.marketplace-categories a span{display:block;font-size:27px;margin-bottom:7px}
+@media(max-width:650px){.marketplace-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#listingContainer .job .tag{background:#edf4ef;color:#20594d}
+</style>
+<script>
+(function(){
+ const cats=[['🏠','Emlak'],['🚗','Vasıta'],['📱','Elektronik'],['🛋️','Ev ve Yaşam'],['👕','Giyim ve Aksesuar'],['🔧','Yedek Parça ve Aksesuar'],['📦','Diğer Ürünler']];
+ function marketize(){
+  document.querySelectorAll('header nav a, header nav button').forEach(el=>{if(/İş ilanları|İş bul|İş ara/i.test(el.textContent))el.classList.add('marketplace-hidden')});
+  const hero=document.querySelector('.hero h1'); if(hero)hero.textContent='Aradığın ürün burada, satmak istediğin ürün de burada.';
+  const hp=document.querySelector('.hero p'); if(hp)hp.textContent='Emlak, araç, elektronik ve binlerce ikinci el ürün ilanını keşfet.';
+  const cat=document.getElementById('listingCategory');
+  if(cat){cat.innerHTML='<option value="">Kategori seç</option>'+cats.map(x=>'<option value="'+x[1]+'">'+x[1]+'</option>').join('');}
+  const filter=document.getElementById('filterCategory');
+  if(filter){const val=filter.value;filter.innerHTML='<option value="">Tüm kategoriler</option>'+cats.map(x=>'<option value="'+x[1]+'">'+x[1]+'</option>').join('');filter.value=val;}
+  const hideIds=['listingWorkType','listingExperience','listingSalaryMax','listingSalaryPeriod','listingUrgent','filterWorkType','filterExperience','filterUrgent','filterSalaryMax'];
+  hideIds.forEach(id=>{const el=document.getElementById(id);if(el){const lab=el.closest('label');if(lab)lab.classList.add('marketplace-hidden');}});
+  const min=document.getElementById('listingSalaryMin');if(min){const lab=min.closest('label');if(lab){lab.firstChild.textContent='Fiyat (TL)';min.placeholder='Örn. 250000';}}
+  const minf=document.getElementById('filterSalaryMin');if(minf){const lab=minf.closest('label');if(lab){lab.firstChild.textContent='En fazla / en az fiyat (TL)';minf.placeholder='Fiyat sınırı';}}
+  const urgentLabel=document.querySelector('label:has(#listingUrgent)');if(urgentLabel)urgentLabel.classList.add('marketplace-hidden');
+  const jobs=document.querySelectorAll('.jobs .job, #listingContainer .job');
+  jobs.forEach(card=>{card.querySelectorAll('.job-profile-button').forEach(b=>{if(/maaşı karşılaştır/i.test(b.textContent))b.classList.add('marketplace-hidden')});});
+  const h=document.querySelector('#ilanlar .head h2');if(h)h.textContent='Son yayınlanan satılık ilanlar';
+  const p=document.querySelector('#ilanlar .head p');if(p)p.textContent='İhtiyacına uygun ilanı bul veya kendi ürününü satışa çıkar.';
+  const submit=document.getElementById('submitListing');if(submit&&submit.textContent!=='Değişiklikleri kaydet')submit.textContent='Satış ilanını yayınla';
+  const title=document.getElementById('listingTitle');if(title)title.placeholder='Örn. 2020 model otomatik araç';
+  const desc=document.getElementById('listingDescription');if(desc)desc.placeholder='Ürünün durumu, özellikleri ve satış detaylarını yaz...';
+  const contact=document.getElementById('listingContact');if(contact){const lab=contact.closest('label');if(lab&&lab.firstChild)lab.firstChild.textContent='Satıcı iletişimi (isteğe bağlı)';}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',marketize);else marketize();
+ new MutationObserver(marketize).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 </html>
