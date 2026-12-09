@@ -22,7 +22,7 @@
   <div class="stage" id="stage">
    <video id="video" playsinline loop controls class="hidden"></video>
    <div class="placeholder" id="placeholder"><div class="play">▶</div><h2>Sahne hazır!</h2><p>Telefonundan bir video seç, Rıfkı sahneye çıksın.</p></div>
-   <div class="stage-overlay"><span class="tag">● LIVE STAGE</span><span class="tag" id="videoStatus">VİDEO BEKLİYOR</span></div>
+   <div class="stage-overlay"><span class="tag">● LIVE STAGE</span><span class="tag" id="videoStatus">VİDEO BEKLİYOR</span><span class="tag">HIZ <b id="videoSpeed">100%</b></span></div>
   </div>
   <div class="stage-footer">
    <label class="btn primary" for="videoPicker">＋ VİDEO SEÇ</label>
@@ -39,7 +39,7 @@
    <div class="panel stat"><div class="label">TOPLAM HEDİYE</div><div class="value blue" id="giftStat">0</div><small>BU OTURUMDA</small></div>
   </div>
   <section class="panel control">
-   <div class="section-title"><h3>🎚️ RİTİM KONTROLÜ</h3><span>MANUEL KONTROL</span></div>
+   <div class="section-title"><h3>🎚️ RİTİM KONTROLÜ</h3><span>VİDEO HIZIYLA EŞLEŞİR</span></div>
    <div class="bpm-row"><div class="bpm"><span id="bpmValue">124</span> <small>BPM</small></div><div class="stepper"><button class="round" id="minus">−</button><button class="round" id="plus">＋</button></div></div>
    <input class="range" id="bpmRange" type="range" min="70" max="180" value="124">
    <div class="range-labels"><span>70 SAKİN</span><span>180 ÇILGIN</span></div>
@@ -65,7 +65,7 @@
 <script>
 const $=id=>document.getElementById(id);let bpm=124,gifts=0,muted=true,toastTimer;
 const video=$('video'),picker=$('videoPicker');
-function setBpm(n){bpm=Math.max(70,Math.min(180,n));$('bpmValue').textContent=bpm;$('bpmStat').textContent=bpm;$('bpmRange').value=bpm}
+function setBpm(n){bpm=Math.max(70,Math.min(180,n));$('bpmValue').textContent=bpm;$('bpmStat').textContent=bpm;$('bpmRange').value=bpm;const rate=bpm/124;video.playbackRate=rate;video.preservesPitch=true;const speed=$('videoSpeed');if(speed)speed.textContent=Math.round(rate*100)+'%';}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2200)}
 function log(msg){const box=$('activity');const empty=box.querySelector('.empty-activity');if(empty)empty.remove();const row=document.createElement('div');row.className='activity-item';const name=document.createElement('span');name.textContent=msg;const time=document.createElement('time');time.textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});row.append(name,time);box.prepend(row);while(box.children.length>8)box.lastElementChild.remove()}
 picker.addEventListener('change',()=>{const file=picker.files&&picker.files[0];if(!file)return;if(!file.type.startsWith('video/')){toast('Lütfen video dosyası seç.');return}if(video.dataset.url)URL.revokeObjectURL(video.dataset.url);const url=URL.createObjectURL(file);video.dataset.url=url;video.src=url;video.classList.remove('hidden');$('placeholder').classList.add('hidden');$('fileName').textContent=file.name;$('videoStatus').textContent='VİDEO HAZIR';$('playBtn').disabled=false;$('pauseBtn').disabled=false;$('muteBtn').disabled=false;video.muted=true;muted=true;$('muteBtn').textContent='🔊 SESİ AÇ';video.play().then(()=>{$('videoStatus').textContent='OYNATIYOR';toast('Video sahneye yüklendi!')}).catch(()=>toast('Video hazır. Oynat düğmesine dokun.'));log('Sahne videosu seçildi')});
