@@ -10,7 +10,7 @@
     "start": "node server.mjs"
   },
   "dependencies": {
-    "@tokioapp/connector": "^0.2.2",
+    "@tokioapp/connector": "*",
     "ws": "^8.18.3"
   }
 }
